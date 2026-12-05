@@ -131,7 +131,7 @@ footer{margin-top:60px;font-size:13px;color:var(--ink3)}
 
 <nav class="toc">
   <a href="#s1">一、三十秒看懂</a><a href="#s2">二、怎麼算出「該有幾所」</a><a href="#s3">三、花蓮與澎湖</a>
-  <a href="#s4">四、各場選舉總覽</a><a href="#s5">五、整體評估與資料檢查</a><a href="#s6">六、進階：方法細節</a><a href="#s7">名詞小辭典</a>
+  <a href="#s4">四、各場選舉總覽</a><a href="#s5">五、整體評估與資料檢查</a><a href="#s6">六、給想深入的人</a><a href="#s7">名詞小辭典</a>
 </nav>
 
 <!-- ================= 一 ================= -->
@@ -144,6 +144,12 @@ footer{margin-top:60px;font-size:13px;color:var(--ink3)}
   <div class="tile"><div class="v" id="t-all"></div><div class="l">六場選舉合計：實際／預期</div></div>
 </div>
 <p>白話來說：<strong>同票看起來很巧，但全臺投開票所有一萬八千多個，巧合累積起來，本來就會出現幾十所。</strong>實際數字和「純巧合」算出來的數字幾乎一樣，所以從「同票所數」這個角度，看不出異常。</p>
+<div class="callout" id="pbox" style="background:var(--okSoft)"><b>本站常出現的「巧合機會（p 值）」是什麼？</b><br>
+假設一切正常、純靠運氣，會出現「跟實際一樣多、甚至更多同票所」的機會。<br>
+・<b>p = 0.55</b>：一半以上的機會，<b>完全不稀奇</b>。<br>
+・<b>p = 0.12</b>：大約 8 次有 1 次，<b>不算少見</b>。<br>
+・通常要 <b>小於 0.05（20 次才 1 次）</b>，才算「巧合不太能解釋，值得查」。<br>
+<b>擲骰子比喻：</b>擲一顆骰子出現 6 點，機會是 1/6 ≈ 0.17，沒人會覺得骰子有問題；連擲兩次都是 6 點約 0.03，才開始讓人懷疑骰子動過手腳。</div>
 <div class="callout"><b>生活裡的例子：</b>一班 23 個同學，有兩人同一天生日的機會其實超過一半。單看兩個人，同天生日很罕見；但人一多、可以配對的組合一多，「巧合」就變得很常見。同票所也是一樣的道理。</div>
 
 <!-- ================= 二 ================= -->
@@ -187,28 +193,28 @@ footer{margin-top:60px;font-size:13px;color:var(--ink3)}
   <svg id="ds-dist" width="100%" height="200" role="img" aria-label="該場選舉同票所數分布"></svg>
 </div>
 <h3>各縣市</h3>
-<p class="note">每縣市比較的是該縣市總票數的第一、二名。點表頭可以排序（▲ 由小到大，▼ 由大到小）。縣市名稱連到中選會資料頁。</p>
+<p class="note">每縣市比較的是該縣市總票數的第一、二名。點表頭可以排序（▲ 由小到大，▼ 由大到小）。「巧合機會」怎麼看，請見<a href="#pbox">上方說明框</a>。縣市名稱連到中選會資料頁。</p>
 <div class="card" style="padding:0"><div class="scroll"><table id="tbl">
 <thead><tr>
  <th data-k="county" class="l sortable">縣市</th><th data-k="pair" class="l sortable">比較的兩位候選人</th>
  <th data-k="gap_pct" class="sortable">兩人差距</th>
  <th data-k="stations" class="sortable">投開票所</th><th data-k="ties" class="sortable">實際同票</th><th data-k="rate" class="sortable">同票比例</th><th data-k="expected" class="sortable">巧合預期</th>
- <th data-k="ci" class="l sortable">正常範圍（藍點為實際）</th><th data-k="p_upper" class="sortable">p 值</th>
+ <th data-k="ci" class="l sortable">正常範圍（藍點為實際）</th><th data-k="p_upper" class="sortable">巧合機會<br><span class="note">p 值，越小越可疑</span></th>
 </tr></thead><tbody></tbody></table></div></div>
 <p class="note" id="ds-multi"></p>
 
 <h3>同票投開票所清單</h3>
-<p class="note">「中選會」欄連到可查證該所票數的官方頁面（2026、2022 每一所都已逐一核對票數相符；2026 的單所頁沒有樣式，若顯示亂碼請把瀏覽器編碼改為 UTF-8）。2018 與總統選舉暫時連到該類選舉的資料庫首頁。</p>
+<p class="note">「中選會」欄連到中選會選舉資料庫的村里頁，頁面逐所列出票數，找「第 N 投開票所」即可。2026、2022 每一筆都已核對票數相符；2018 與總統選舉暫時連到該類選舉的資料庫首頁。</p>
 <div class="card" style="padding:0"><div class="scroll"><table id="tieTbl"><thead><tr>
  <th data-k="county" class="l sortable">縣市</th><th data-k="district" class="l sortable">鄉鎮市區</th><th data-k="village" class="l sortable">村里</th>
- <th data-k="station" class="sortable">所別</th><th data-k="votes" class="sortable">兩人各得</th><th data-k="prob" class="sortable">該所同票機率</th><th class="l">中選會</th>
+ <th data-k="station" class="sortable">所別</th><th data-k="votes" class="sortable">兩人各得</th><th data-k="prob" class="sortable">這所剛好平手的機會<br><span class="note">正常情況下</span></th><th class="l">中選會</th>
 </tr></thead><tbody></tbody></table></div></div>
 
 <!-- ================= 五 ================= -->
 <h2 id="s5"><span class="lv">總評</span>五、整體評估與資料檢查</h2>
 <h3>六場選舉並排</h3>
 <div class="card" style="padding:0"><div class="scroll"><table id="ovTbl"><thead><tr>
- <th class="l">選舉</th><th>縣市</th><th>投開票所</th><th>實際同票</th><th>巧合預期</th><th class="l">正常範圍</th><th>p 值</th><th>任兩強同票<br><span class="note">實際／預期</span></th><th class="l">判讀</th>
+ <th class="l">選舉</th><th>縣市</th><th>投開票所</th><th>實際同票</th><th>巧合預期</th><th class="l">正常範圍</th><th>巧合機會<br><span class="note">p 值，越小越可疑</span></th><th>任兩強同票<br><span class="note">實際／預期</span></th><th class="l">判讀</th>
 </tr></thead><tbody></tbody></table></div></div>
 <p id="ov-text"></p>
 
@@ -216,7 +222,7 @@ footer{margin-top:60px;font-size:13px;color:var(--ink3)}
 <ul id="checks"></ul>
 
 <!-- ================= 六 ================= -->
-<h2 id="s6"><span class="lv">進階</span>六、方法細節（給想深入的讀者）</h2>
+<h2 id="s6"><span class="lv">進階</span>六、給想深入的人：方法細節</h2>
 <details open><summary>虛無模型：Beta-Binomial</summary>
 <ol>
 <li>每縣市取全區總票數前兩名，記第 <i>i</i> 所兩人得票為 <i>a<sub>i</sub></i>、<i>b<sub>i</sub></i>，合計 <i>m<sub>i</sub></i> = <i>a<sub>i</sub></i> + <i>b<sub>i</sub></i>，並把 <i>m<sub>i</sub></i> 視為已知（條件化）。</li>
@@ -261,8 +267,8 @@ footer{margin-top:60px;font-size:13px;color:var(--ink3)}
 </div>
 <div class="tip" id="tip"></div>
 
-<script src="results_all.js?v=20261205d"></script>
-<script src="tie_links.js?v=20261205d"></script>
+<script src="results_all.js?v=20261205e"></script>
+<script src="tie_links.js?v=20261205e"></script>
 <script>
 const ALL = window.ALL, LINKS = window.TIE_LINKS || {};
 const $ = id => document.getElementById(id);
@@ -273,6 +279,11 @@ const DS = Object.fromEntries(ALL.datasets.map(d => [d.id, d]));
 const label = d => `${d.year} ${d.kind_label}`;
 const M26 = DS['mayor_2026'], N = M26.national, O = ALL.overall;
 const inR = (x, ci) => x >= ci[0] && x <= ci[1];
+const pWord = p => p < .05 ? '少見，值得查' : p < .2 ? '不算少見' : '很常見';
+const pCell = p => `<span class="pill ${p < .05 ? 'hi' : 'ok'}">${pf(p)}</span><br><span class="note">${pWord(p)}</span>`;
+const pTxt = p => `巧合機會 p = ${pf(p)}，${p >= .2 ? '純靠運氣就很常出現' : p >= .05 ? '大約每 ' + Math.round(1/p) + ' 次就有 1 次，不算少見' : '20 次不到 1 次，值得查'}`;
+const every = q => q > 0 ? `約每 ${Math.round(1/q).toLocaleString('zh-TW')} 所有 1 所` : '—';
+const probCell = q => `${(q*100).toFixed(1)}%<br><span class="note">${every(q)}</span>`;
 $('gen').textContent = ALL.generated;
 
 // ---------- 一
@@ -348,20 +359,20 @@ const FOCUS_TEXT = {
   <p>這兩點都會讓同票<strong>本來就比較容易</strong>發生：</p>
   <ul><li><strong>前兩名越接近，越容易平手。</strong>就像兩個實力相當的隊伍，打成平手的機會比強弱懸殊的隊伍高得多。</li>
   <li><strong>第三人分走票，讓「前兩名合計」變少。</strong>同票的條件是甲、乙兩人票數相等；兩人合計票數越少，「剛好相等」越容易。花蓮每所前兩名合計的中位數只有 ${c.median_pair_votes} 票。</li></ul>
-  <p>模型已經把這兩點算進去：以實際同票的那 5 所來說，每所的同票機率約 1.3%～2.3%，在全臺屬於偏高。全縣 ${c.stations} 所加起來，巧合預期約 <strong>${c.expected.toFixed(1)} 所</strong>，正常範圍 ${c.ci95[0]}～${c.ci95[1]} 所。實際 <strong>${c.ties} 所</strong>，在範圍內（p = ${pf(c.p_upper)}）。</p>`,
+  <p>模型已經把這兩點算進去：以實際同票的那 5 所來說，每所的同票機率約 1.3%～2.3%，在全臺屬於偏高。全縣 ${c.stations} 所加起來，巧合預期約 <strong>${c.expected.toFixed(1)} 所</strong>，正常範圍 ${c.ci95[0]}～${c.ci95[1]} 所。實際 <strong>${c.ties} 所</strong>，在範圍內（${pTxt(c.p_upper)}）。</p>`,
  '澎湖縣': c => `<p><strong>澎湖的特殊之處：投開票所很小，有些離島的所只有幾十票。</strong>全縣只有 ${c.stations} 所，所以只要出現 2 所同票，比例就會跳到 1.65%，排全臺第一。</p>
   <p>小縣的「比例」本來就容易大起大落：分母小，多一所少一所，比例就差很多。所以要看的是「實際所數」和「巧合預期所數」的比較，而不是比例。</p>
   <p>其中望安鄉西坪村那一所，前兩名各只拿 10 票，全所有效票才 25 票。這麼小的所，平手機率高達約 16%，同票一點也不奇怪。</p>
-  <p>巧合預期 <strong>${c.expected.toFixed(2)} 所</strong>，正常範圍 ${c.ci95[0]}～${c.ci95[1]} 所，實際 <strong>${c.ties} 所</strong>（p = ${pf(c.p_upper)}）。</p>`
+  <p>巧合預期 <strong>${c.expected.toFixed(2)} 所</strong>，正常範圍 ${c.ci95[0]}～${c.ci95[1]} 所，實際 <strong>${c.ties} 所</strong>（${pTxt(c.p_upper)}）。</p>`
 };
 function focusBlock(name){
   const c = M26.counties.find(x => x.county === name);
   const hist = ALL.history[name];
   const tieRows = c.tie_list.map(t => `<tr><td class="l">${t.district}${t.village}</td><td>第 ${t.station} 所</td>
     <td class="l">${t.all_votes.map((v, i) => `<span title="${c.candidates[i].name}">${i < 2 ? '<strong>' + v + '</strong>' : v}</span>`).join(' ／ ')}</td>
-    <td>${(t.prob*100).toFixed(1)}%</td><td class="l">${tieLink(M26, {...t, county: name})}</td></tr>`).join('');
-  const pairRows = c.pairs.map(p => `<tr><td class="l">${p.a} vs ${p.b}</td><td>${p.ties}</td><td>${p.expected.toFixed(2)}</td><td>${p.ci95[0]}～${p.ci95[1]}</td><td>${pf(p.p_upper)}</td><td class="l note">${p.stations.join('、') || '—'}</td></tr>`).join('');
-  const histRows = hist.map(h => `<tr><td class="l">${h.year} ${h.kind_label}</td><td>${h.stations}</td><td>${h.ties}</td><td>${h.expected.toFixed(2)}</td><td>${h.ci95[0]}～${h.ci95[1]}</td><td>${pf(h.p_upper)}</td></tr>`).join('');
+    <td>${probCell(t.prob)}</td><td class="l">${tieLink(M26, {...t, county: name})}</td></tr>`).join('');
+  const pairRows = c.pairs.map(p => `<tr><td class="l">${p.a} vs ${p.b}</td><td>${p.ties}</td><td>${p.expected.toFixed(2)}</td><td>${p.ci95[0]}～${p.ci95[1]}</td><td>${pCell(p.p_upper)}</td><td class="l note">${p.stations.join('、') || '—'}</td></tr>`).join('');
+  const histRows = hist.map(h => `<tr><td class="l">${h.year} ${h.kind_label}</td><td>${h.stations}</td><td>${h.ties}</td><td>${h.expected.toFixed(2)}</td><td>${h.ci95[0]}～${h.ci95[1]}</td><td>${pCell(h.p_upper)}</td></tr>`).join('');
   const pt = c.pairs_total;
   return `<div class="card"><h3 style="margin-top:4px">${name}：<span class="verdict ${inR(c.ties, c.ci95) ? '' : 'bad'}">${inR(c.ties, c.ci95) ? '屬正常範圍' : '超出正常範圍'}</span></h3>
   <div class="t">2026 候選人全縣得票率</div>${candBars(c)}
@@ -372,13 +383,13 @@ function focusBlock(name){
   </div>
   <p class="note">右圖說明：${name}「差 0 票」有 ${c.near[0]} 所，差 ±1～±5 票平均每種 ${nearAvg(c).toFixed(1)} 所。單看這張圖，0 的那根略高；但數量這麼少時，這種高低差很常見（純巧合下出現 ${c.near[0]} 所以上的機會約 ${name === '花蓮縣' ? '10%' : '23%'}），所以不構成異常。</p>
   <h3>每一個同票所</h3>
-  <p class="note">票數依全縣得票順序：${c.candidates.filter(x => x.share >= .01).map(x => x.name).join('、')}。最右欄是模型算出「這一所會同票」的機率。</p>
-  <div class="scroll"><table><thead><tr><th class="l">地點</th><th>所別</th><th class="l">各候選人得票</th><th>同票機率</th><th class="l">中選會</th></tr></thead><tbody>${tieRows}</tbody></table></div>
+  <p class="note">票數依全縣得票順序：${c.candidates.filter(x => x.share >= .01).map(x => x.name).join('、')}。「這所剛好平手的機會」是在一切正常的情況下，這一所剛好平手的機率，例如 1.4% 就是「像這樣的票所，大約每 70 所會有 1 所剛好平手」。</p>
+  <div class="scroll"><table><thead><tr><th class="l">地點</th><th>所別</th><th class="l">各候選人得票</th><th>這所剛好平手的機會<br><span class="note">正常情況下</span></th><th class="l">中選會</th></tr></thead><tbody>${tieRows}</tbody></table></div>
   <h3>不只看前兩名：任兩位主要候選人的同票</h3>
-  <p>${name === '花蓮縣' ? '因為花蓮是三強，「第二名和第三名同票」也可能被注意到。' : '澎湖第三名也有約兩成的票。'}我們把得票率 5% 以上的每一對候選人都檢查一遍：合計實際 <strong>${pt.ties} 次</strong>，巧合預期 <strong>${pt.expected.toFixed(1)} 次</strong>，正常範圍 ${pt.ci95[0]}～${pt.ci95[1]}（p = ${pf(pt.p_upper)}），同樣正常。</p>
-  <div class="scroll"><table><thead><tr><th class="l">配對</th><th>實際</th><th>預期</th><th>範圍</th><th>p 值</th><th class="l">同票所</th></tr></thead><tbody>${pairRows}</tbody></table></div>
+  <p>${name === '花蓮縣' ? '因為花蓮是三強，「第二名和第三名同票」也可能被注意到。' : '澎湖第三名也有約兩成的票。'}我們把得票率 5% 以上的每一對候選人都檢查一遍：合計實際 <strong>${pt.ties} 次</strong>，巧合預期 <strong>${pt.expected.toFixed(1)} 次</strong>，正常範圍 ${pt.ci95[0]}～${pt.ci95[1]}（${pTxt(pt.p_upper)}），同樣正常。</p>
+  <div class="scroll"><table><thead><tr><th class="l">配對</th><th>實際</th><th>預期</th><th>範圍</th><th>巧合機會<br><span class="note">p 值，越小越可疑</span></th><th class="l">同票所</th></tr></thead><tbody>${pairRows}</tbody></table></div>
   <h3>歷年比較：${name}在其他選舉的同票情形</h3>
-  <div class="scroll"><table><thead><tr><th class="l">選舉</th><th>投開票所</th><th>實際同票</th><th>巧合預期</th><th>範圍</th><th>p 值</th></tr></thead><tbody>${histRows}</tbody></table></div>
+  <div class="scroll"><table><thead><tr><th class="l">選舉</th><th>投開票所</th><th>實際同票</th><th>巧合預期</th><th>範圍</th><th>巧合機會<br><span class="note">p 值，越小越可疑</span></th></tr></thead><tbody>${histRows}</tbody></table></div>
   <p class="note" style="margin-top:8px">2026 年同票較多，是因為這一年前兩名特別接近（花蓮差距不到 1 個百分點），模型預期本來就比較高；歷年各場都在正常範圍內。</p>
   </div>`;
 }
@@ -408,12 +419,12 @@ function renderDS(){
   $('ds-tiles').innerHTML = `<div class="tile"><div class="v">${n.ties}</div><div class="l">實際同票（${fmt(n.stations)} 所中，${(n.rate*100).toFixed(3)}%）</div></div>
    <div class="tile"><div class="v">${n.expected.toFixed(1)}</div><div class="l">巧合預期</div></div>
    <div class="tile"><div class="v">${n.ci95[0]}～${n.ci95[1]}</div><div class="l">正常範圍</div></div>
-   <div class="tile"><div class="v">${pf(n.p_upper)}</div><div class="l">p 值（${inR(n.ties, n.ci95) ? '正常' : '偏離'}）</div></div>`;
+   <div class="tile"><div class="v">${pf(n.p_upper)}</div><div class="l">巧合機會（p 值）：${pWord(n.p_upper)}</div></div>`;
   $('ds-dist-t').textContent = `${label(ds)}：如果只是巧合，會出現幾所同票？`;
   barChart($('ds-dist'), distData(n.pmf, n.ties, n.ci95), distOpt(n.ties));
   renderTbl(); renderTies();
   const minC = ds.counties.reduce((a, b) => a.p_upper < b.p_upper ? a : b);
-  $('ds-multi').textContent = `這場選舉共比較 ${ds.n_counties} 個縣市。p 值最小的是${minC.county}（${pf(minC.p_upper)}），乘上縣市數校正後為 ${pf(minC.p_bonf)}，${minC.p_bonf < .05 ? '仍小於 0.05，值得注意。' : '不顯著。'}${ds.id === 'mayor_2022' ? '2022 年嘉義市因候選人過世延後重行選舉，不在這批資料內。' : ''}`;
+  $('ds-multi').textContent = `這場選舉共比較 ${ds.n_counties} 個縣市。巧合機會最小的是${minC.county}（p = ${pf(minC.p_upper)}）。但同時檢查 ${ds.n_counties} 個縣市，就像擲 ${ds.n_counties} 次骰子，總會有幾次看起來比較巧；把檢查次數算進去之後${minC.p_bonf < .05 ? '仍然偏小，值得注意。' : '並不可疑。'}${ds.id === 'mayor_2022' ? '2022 年嘉義市因候選人過世延後重行選舉，不在這批資料內。' : ''}`;
 }
 function renderTbl(){
   const ds = DS[cur];
@@ -424,13 +435,13 @@ function renderTbl(){
     return `<tr><td class="l"><a href="${countyLink(ds, r.county)}" target="_blank" rel="noopener">${r.county}</a></td><td class="l">${r.pair}</td><td>${r.gap_pct.toFixed(1)}%</td>
     <td>${fmt(r.stations)}</td><td>${r.ties}</td><td>${(r.rate*100).toFixed(2)}%</td><td>${r.expected.toFixed(1)}</td>
     <td class="l"><span class="range"><i style="left:${L}px;width:${Math.max(2,R-L)}px"></i><b style="left:${P-1}px"></b></span>${r.ci95[0]}～${r.ci95[1]}</td>
-    <td><span class="pill ${r.p_upper < .05 ? 'hi' : ''}">${pf(r.p_upper)}</span></td></tr>`; }).join('');
+    <td>${pCell(r.p_upper)}</td></tr>`; }).join('');
 }
 function renderTies(){
   const ds = DS[cur];
   const rows = ds.counties.flatMap(c => c.tie_list.map(t => ({...t, county: c.county})));
   sortRows(rows, sortState.tieTbl); markHeads('tieTbl');
-  $('tieTbl').querySelector('tbody').innerHTML = rows.length ? rows.map(t => `<tr><td class="l">${t.county}</td><td class="l">${t.district}</td><td class="l">${t.village}</td><td>${t.station}</td><td>${t.votes}</td><td>${(t.prob*100).toFixed(1)}%</td><td class="l">${tieLink(ds, t)}</td></tr>`).join('')
+  $('tieTbl').querySelector('tbody').innerHTML = rows.length ? rows.map(t => `<tr><td class="l">${t.county}</td><td class="l">${t.district}</td><td class="l">${t.village}</td><td>${t.station}</td><td>${t.votes}</td><td>${probCell(t.prob)}</td><td class="l">${tieLink(ds, t)}</td></tr>`).join('')
     : '<tr><td class="l" colspan="7">這場選舉沒有同票所。</td></tr>';
 }
 ['tbl', 'tieTbl'].forEach(id => document.querySelectorAll(`#${id} th.sortable`).forEach(th => th.addEventListener('click', () => {
@@ -440,9 +451,9 @@ function renderTies(){
 
 // ---------- 五
 $('ovTbl').querySelector('tbody').innerHTML = [...ALL.datasets].sort((a, b) => a.kind === b.kind ? b.year - a.year : (a.kind === 'mayor' ? -1 : 1)).map(d => { const n = d.national, ok = inR(n.ties, n.ci95);
-  return `<tr><td class="l">${label(d)}</td><td>${d.n_counties}</td><td>${fmt(n.stations)}</td><td>${n.ties}</td><td>${n.expected.toFixed(1)}</td><td class="l">${n.ci95[0]}～${n.ci95[1]}</td><td>${pf(n.p_upper)}</td>
+  return `<tr><td class="l">${label(d)}</td><td>${d.n_counties}</td><td>${fmt(n.stations)}</td><td>${n.ties}</td><td>${n.expected.toFixed(1)}</td><td class="l">${n.ci95[0]}～${n.ci95[1]}</td><td>${pCell(n.p_upper)}</td>
   <td>${n.pairs_ties}／${n.pairs_expected.toFixed(1)}</td><td class="l"><span class="pill ${ok ? 'ok' : 'hi'}">${ok ? '正常' : '偏離'}</span></td></tr>`; }).join('') +
-  `<tr><td class="l"><strong>六場合計</strong></td><td></td><td><strong>${fmt(O.stations)}</strong></td><td><strong>${O.ties}</strong></td><td><strong>${O.expected.toFixed(1)}</strong></td><td class="l">${O.ci95[0]}～${O.ci95[1]}</td><td>${pf(O.p_upper)}</td><td></td><td class="l"><span class="pill ${inR(O.ties, O.ci95) ? 'ok' : 'hi'}">${inR(O.ties, O.ci95) ? '正常' : '偏離'}</span></td></tr>`;
+  `<tr><td class="l"><strong>六場合計</strong></td><td></td><td><strong>${fmt(O.stations)}</strong></td><td><strong>${O.ties}</strong></td><td><strong>${O.expected.toFixed(1)}</strong></td><td class="l">${O.ci95[0]}～${O.ci95[1]}</td><td>${pCell(O.p_upper)}</td><td></td><td class="l"><span class="pill ${inR(O.ties, O.ci95) ? 'ok' : 'hi'}">${inR(O.ties, O.ci95) ? '正常' : '偏離'}</span></td></tr>`;
 $('ov-text').innerHTML = `六場選舉，每一場的同票所數都落在巧合的正常範圍內，沒有一場偏高。合計 ${fmt(O.stations)} 個投開票所，實際同票 ${O.ties} 所，巧合預期 ${O.expected.toFixed(1)} 所。若真有系統性地製造同票，累積六場、十萬多所之後應該會明顯超出預期；實際上反而略低於預期。各場同票數之所以差很多（總統 2016 年只有 ${DS.president_2016.national.ties} 所，2026 縣市長有 ${N.ties} 所），主要取決於<strong>前兩名在各地有多接近</strong>，模型也都正確預測到這個差異。`;
 const iss = ALL.datasets.reduce((s, d) => s + d.national.issues, 0);
 $('checks').innerHTML = `
