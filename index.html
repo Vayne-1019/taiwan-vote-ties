@@ -168,7 +168,7 @@ footer{margin-top:60px;font-size:13px;color:var(--ink3)}
 <p class="note" id="ds-multi"></p>
 
 <h3>同票投開票所清單</h3>
-<p class="note">「中選會」欄連到可查證該所或該地區票數的官方頁面。</p>
+<p class="note">「中選會」欄連到可查證該所票數的官方頁面（2026、2022 每一所都已逐一核對票數相符；2026 的單所頁沒有樣式，若顯示亂碼請把瀏覽器編碼改為 UTF-8）。2018 與總統選舉暫時連到該類選舉的資料庫首頁。</p>
 <div class="card" style="padding:0"><div class="scroll"><table id="tieTbl"><thead><tr>
  <th data-k="county" class="l sortable">縣市</th><th data-k="district" class="l sortable">鄉鎮市區</th><th data-k="village" class="l sortable">村里</th>
  <th data-k="station" class="sortable">所別</th><th data-k="votes" class="sortable">兩人各得</th><th data-k="prob" class="sortable">該所同票機率</th><th class="l">中選會</th>
@@ -302,8 +302,8 @@ function countyLink(ds, county){
 function tieLink(ds, t){
   const L = LINKS[ds.id] || {}, k = [t.county, t.district, t.village, t.station].join('|');
   const hit = L[k];
-  if (hit && hit.url) { const lv = {station:'該所', village:'該村里', district:'該鄉鎮'}[hit.level] || '頁面';
-    return `<a href="${hit.url}" target="_blank" rel="noopener">${lv}票數</a>${hit.verified === false ? ' <span class="note">(未驗證)</span>' : ''}`; }
+  if (hit && hit.url) { const lv = hit.note ? `村里頁（第 ${t.station} 所）` : ({station:'該所票數', village:'該村里票數', district:'該鄉鎮票數'}[hit.level] || '官方頁面');
+    return `<a href="${hit.url}" target="_blank" rel="noopener" title="${hit.note || ''}">${lv}</a>${hit.verified === false ? ' <span class="note">(未驗證)</span>' : ''}`; }
   return `<a href="${countyLink(ds, t.county)}" target="_blank" rel="noopener" class="note">縣市頁</a>`;
 }
 
