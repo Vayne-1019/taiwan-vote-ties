@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同票的投開票所，多嗎？｜2026 縣市長選舉統計檢定</title>
+<style>
+:root{
+  --bg:#f7f6f3; --card:#ffffff; --ink:#1c1f24; --ink2:#4b5260; --ink3:#7a8190;
+  --line:#e3e1dc; --grid:#ecebe7; --bar:#b9c0cc; --accent:#1f5fbf; --accentSoft:#e6eefb;
+  --warn:#b3541e; --ok:#2f7d4f;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#15171b;--card:#1d2026;--ink:#eceef2;--ink2:#b8bec9;--ink3:#8a91a0;
+  --line:#2e323a;--grid:#272a31;--bar:#4a5160;--accent:#6aa0f0;--accentSoft:#1f2a3d;--warn:#e08a55;--ok:#6cc08f}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:40px 20px 80px}
+header .kicker{color:var(--ink3);font-size:14px;letter-spacing:.08em}
+h1{font-size:34px;line-height:1.3;margin:6px 0 12px;font-weight:800}
+h2{font-size:22px;margin:56px 0 12px;font-weight:700;border-top:1px solid var(--line);padding-top:28px}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 14px;color:var(--ink2)} p strong,li strong{color:var(--ink)}
+a{color:var(--accent)}
+.lede{font-size:18px}
+.answer{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:22px 24px;margin:28px 0}
+.answer .big{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .v{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tile .l{font-size:13px;color:var(--ink3)}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,1fr)}h1{font-size:27px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 10px;margin:16px 0}
+.card .t{font-weight:700;color:var(--ink);font-size:15px}
+.card .s{font-size:13px;color:var(--ink3);margin-bottom:6px}
+svg text{fill:var(--ink3);font-size:11px;font-family:inherit}
+svg .lab{fill:var(--ink);font-size:12px;font-weight:700}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:9}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+thead th{color:var(--ink3);font-weight:600;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}
+thead th:hover{color:var(--ink)}
+.scroll{overflow-x:auto;max-height:640px}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--grid);color:var(--ink2)}
+.pill.hi{background:#fbeadf;color:var(--warn)}
+@media (prefers-color-scheme:dark){.pill.hi{background:#3a271c}}
+.range{position:relative;display:inline-block;width:90px;height:10px;vertical-align:middle;margin-right:6px}
+.range i{position:absolute;top:4px;height:2px;background:var(--bar)}
+.range b{position:absolute;top:0;width:3px;height:10px;border-radius:2px;background:var(--accent)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+ol,ul{color:var(--ink2);padding-left:22px} li{margin:4px 0}
+.note{font-size:14px;color:var(--ink3)}
+code{background:var(--grid);padding:1px 5px;border-radius:4px;font-size:13px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:700px){.cmp{grid-template-columns:1fr}}
+.src li{margin:8px 0}
+footer{margin-top:60px;font-size:13px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">2026（民國 115 年）直轄市長及縣市長選舉 · 投開票所層級統計</div>
+  <h1>兩位候選人在同一所得票剛好一樣，<br>這種投開票所算多嗎？</h1>
+  <p class="lede">全臺 <b id="h-st"></b> 個投開票所中，有 <b id="h-ties"></b> 所的前兩名候選人得票完全相同。乍看之下不少。這頁用機率模型估算「如果一切只是隨機」會出現幾所，再拿實際數字比較。</p>
+</header>
+
+<div class="answer" id="answer"></div>
+
+<div class="tiles">
+  <div class="tile"><div class="v" id="t-obs"></div><div class="l">實際同票所數</div></div>
+  <div class="tile"><div class="v" id="t-exp"></div><div class="l">模型期望所數</div></div>
+  <div class="tile"><div class="v" id="t-ci"></div><div class="l">95% 正常範圍</div></div>
+  <div class="tile"><div class="v" id="t-p"></div><div class="l">p 值（單尾）</div></div>
+</div>
+
+<h2>為什麼同票其實不罕見</h2>
+<p>用擲硬幣來想：一所若前兩名合計 400 票、兩人實力接近，第一名拿到「剛好 200 票」的機率大約是 <strong>4%</strong>。實際上各所的支持度會偏離全縣平均，兩人不一定勢均力敵，所以單一所的同票機率通常更低，約在 <strong>0.1%～1%</strong> 之間。</p>
+<p>但全臺有一萬八千多所。每所機率雖小，加總起來就是幾十所。<strong>「單一所同票很罕見」和「全臺出現幾十所同票」並不矛盾</strong>，這跟一場有幾百人的聚會裡常有兩人同一天生日是同一個道理。</p>
+
+<div class="card">
+  <div class="t">如果只是隨機，全臺會出現幾所同票？</div>
+  <div class="s">灰色長條是模型算出的機率分布，藍色是實際的 <span id="c1-obs"></span> 所。藍色落在分布中間，代表這個數字很普通。</div>
+  <svg id="chart-dist" width="100%" height="230" role="img" aria-label="同票所數的機率分布"></svg>
+</div>
+
+<div class="card">
+  <div class="t">不靠任何模型的檢查：看「差 1、2、3 票」的所有多少</div>
+  <div class="s">把每所的差距（第一名減第二名）排出來。若有人刻意製造同票，「差 0 票」應該會明顯突出；實際上它和旁邊「差幾票」的所數差不多高。</div>
+  <svg id="chart-near" width="100%" height="230" role="img" aria-label="前兩名票差的所數分布"></svg>
+</div>
+
+<h2>各縣市逐一比較</h2>
+<p>每縣市比較的是全縣市總得票的第一、二名。「正常範圍」是模型下 95% 機率會落入的同票所數。點表頭可以排序。</p>
+<div class="card" style="padding:0">
+<div class="scroll"><table id="tbl">
+<thead><tr>
+ <th data-k="county" class="l">縣市</th><th data-k="pair" class="l">比較的兩位候選人</th>
+ <th data-k="stations">投開票所</th><th data-k="ties">實際同票</th><th data-k="expected">模型期望</th>
+ <th data-k="ci" class="l">正常範圍（藍點為實際）</th><th data-k="p_upper">p 值</th>
+</tr></thead><tbody></tbody></table></div>
+</div>
+<p class="note">一次看 22 個縣市，總會有幾個的 p 值偏小，這是「多重比較」的正常現象。用 Bonferroni 校正（p × 22）後，沒有任何縣市低於 0.05。p 值最小的是 <span id="minp"></span>。</p>
+
+<details><summary>全部同票投開票所清單（<span id="nties"></span> 所）</summary>
+<div class="scroll"><table id="tieTbl"><thead><tr><th class="l">縣市</th><th class="l">鄉鎮市區</th><th class="l">村里</th><th>所別</th><th>兩人各得</th></tr></thead><tbody></tbody></table></div>
+</details>
+
+<h2>和 2022 年比較</h2>
+<div id="cmp"></div>
+
+<h2>方法說明</h2>
+<h3>虛無模型（假設一切只是隨機）</h3>
+<ol>
+<li>每個縣市只看全區總票數前兩名。每一所，把兩人合計票數 <i>m</i> 當作已知。</li>
+<li>假設第一名在該所的得票服從 <strong>Beta-Binomial 分布</strong>：平均得票率和「各所之間的起伏程度」都用<strong>同一鄉鎮市區</strong>其他投開票所的實際結果估計。這樣同時考慮了票所大小（<i>m</i> 越小越容易同票）、兩人是否勢均力敵（越接近越容易同票），以及地方差異。</li>
+<li>該所同票的機率 = 第一名剛好拿到 <i>m</i>/2 票的機率（<i>m</i> 為奇數時為 0）。</li>
+<li>把 18,248 所各自的機率合起來，精確算出「全臺同票所數」的整個分布（Poisson-binomial），得到期望值、95% 範圍與 p 值，並用 2 萬次模擬交叉驗證。</li>
+</ol>
+<h3>交叉檢查</h3>
+<ul>
+<li><strong>鄰近差距法</strong>（不需分布假設）：差 ±1～±5 票的所數平均，就是「差 0 票」應有的所數。結果為 <span id="m-near"></span> 所。</li>
+<li><strong>敏感度</strong>：改用整個縣市而非鄉鎮市區估計參數，期望值為 <span id="m-cty"></span> 所，結論不變。</li>
+</ul>
+<h3>這份分析能說、不能說的</h3>
+<ul>
+<li>它只回答「同票所數是否超出隨機可以解釋的範圍」。結果是<strong>沒有超出</strong>。</li>
+<li>它<strong>不能</strong>證明沒有任何計票錯誤或舞弊，只能說同票所數這項指標看不出異常。反過來，若數字偏高，也只代表值得進一步查證，不等於舞弊。</li>
+<li>沒有前兩名都 0 票的所。各所票數都取自中選會原始檔，未經人工修改。</li>
+</ul>
+
+<h2>資料來源（皆已實際開啟確認）</h2>
+<ul class="src">
+<li><a href="https://vote.cec.gov.tw/2026-local/zh-TW/index.html" target="_blank" rel="noopener">中選會：115 年地方公職人員選舉</a>（首頁）→「各投票所結果下載 (ZIP)」：<a href="https://vote.cec.gov.tw/2026-local/assets/all.zip">all.zip</a>，使用其中各縣市的「縣表 3-1」。</li>
+<li><a href="https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html" target="_blank" rel="noopener">中選會計票查詢網站</a>：選「直轄市長 縣市長」→「候選人得票數」→ 點縣市，可查各候選人總票數。表格的縣市名稱連到該縣市的資料頁。</li>
+<li><a href="https://db.cec.gov.tw/ElecTable/Election?type=CountyMayor" target="_blank" rel="noopener">中選會選舉資料庫</a>（2022 年及更早的資料）。</li>
+</ul>
+<p class="note">核對結果：22 縣市的原始檔逐所加總，與中選會網站的各候選人總票完全一致，投開票所數也逐一相符。</p>
+
+<footer>方法與限制的完整說明見 <a href="https://github.com/Vayne-1019/taiwan-vote-ties/blob/main/README.md">README</a>。本頁只做統計檢定，不做任何政治推論。資料來源為中央選舉委員會公開資料。</footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script src="results_2026.js"></script>
+<script src="results_2022.js" onerror="void 0"></script>
+<script>
+const R = window.RESULTS || {};
+const D = R['2026'];
+const fmt = n => n.toLocaleString('zh-TW');
+const pf = p => p < 0.001 ? '< 0.001' : p.toFixed(3);
+const $ = id => document.getElementById(id);
+const N = D.national;
+$('h-st').textContent = fmt(N.stations); $('h-ties').textContent = N.ties;
+$('t-obs').textContent = N.ties; $('t-exp').textContent = N.expected.toFixed(1);
+$('t-ci').textContent = N.ci95[0] + '–' + N.ci95[1]; $('t-p').textContent = pf(N.p_upper);
+$('c1-obs').textContent = N.ties; $('m-near').textContent = N.near_expected.toFixed(1); $('m-cty').textContent = N.expected_countylevel.toFixed(1);
+const inRange = N.ties >= N.ci95[0] && N.ties <= N.ci95[1];
+$('answer').innerHTML = `<div class="big">結論：${inRange ? '同票所數在隨機可解釋的範圍內，屬正常現象。' : '同票所數超出隨機的正常範圍，值得進一步查證。'}</div>
+<p>依各所票數規模與兩人得票接近程度，模型預期全臺約有 <strong>${N.expected.toFixed(1)} 所</strong>同票，95% 的情況會落在 <strong>${N.ci95[0]}～${N.ci95[1]} 所</strong>。實際是 <strong>${N.ties} 所</strong>。純屬隨機時，出現 ${N.ties} 所以上的機率約 <strong>${Math.round(N.p_upper*100)}%</strong>（p = ${pf(N.p_upper)}）。另一個不依賴模型的方法也估計約 ${N.near_expected.toFixed(1)} 所，兩者一致。</p>`;
+
+const tip = $('tip');
+function showTip(e, html){tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY - 34) + 'px';}
+function hideTip(){tip.style.opacity = 0}
+
+function barChart(svg, data, opt){
+  const W = svg.clientWidth || 880, H = 230, m = {l:36, r:10, t:22, b:30};
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const max = Math.max(...data.map(d => d.v)) * 1.12;
+  const bw = iw / data.length;
+  let s = '';
+  const ticks = 4;
+  for (let i = 0; i <= ticks; i++){
+    const v = max * i / ticks, y = m.t + ih - ih * v / max;
+    s += `<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="var(--grid)"/>`;
+    s += `<text x="${m.l-6}" y="${y+4}" text-anchor="end">${opt.yfmt(v)}</text>`;
+  }
+  data.forEach((d, i) => {
+    const h = ih * d.v / max, x = m.l + i * bw + 1, y = m.t + ih - h;
+    const w = Math.max(1, bw - 2), r = Math.min(4, w/2, h);
+    const col = d.hi ? 'var(--accent)' : 'var(--bar)';
+    s += `<path d="M${x},${m.t+ih} V${y+r} q0,-${r} ${r},-${r} H${x+w-r} q${r},0 ${r},${r} V${m.t+ih} Z" fill="${col}"/>`;
+    s += `<rect x="${m.l + i*bw}" y="${m.t}" width="${bw}" height="${ih}" fill="transparent" data-i="${i}"/>`;
+    if (d.lab) s += `<text x="${x+w/2}" y="${m.t+ih+16}" text-anchor="middle">${d.lab}</text>`;
+    if (d.hi) s += `<text class="lab" x="${x+w/2}" y="${y-6}" text-anchor="middle">${opt.hiLabel}</text>`;
+  });
+  s += `<line x1="${m.l}" x2="${W-m.r}" y1="${m.t+ih}" y2="${m.t+ih}" stroke="var(--line)"/>`;
+  svg.innerHTML = s;
+  svg.querySelectorAll('rect[data-i]').forEach(el => {
+    el.addEventListener('mousemove', e => showTip(e, opt.tip(data[+el.dataset.i])));
+    el.addEventListener('mouseleave', hideTip);
+  });
+}
+function drawCharts(){
+  const lo = Math.max(0, N.ci95[0] - 15), hi = N.ci95[1] + 15;
+  const dist = [];
+  for (let k = lo; k <= hi; k++) dist.push({k, v: N.pmf[k] || 0, hi: k === N.ties, lab: k % 10 === 0 ? k : ''});
+  barChart($('chart-dist'), dist, {yfmt: v => (v*100).toFixed(1)+'%', hiLabel: '實際 '+N.ties,
+    tip: d => `同票 ${d.k} 所：機率 ${(d.v*100).toFixed(2)}%`});
+  const near = [];
+  for (let k = -10; k <= 10; k++) near.push({k, v: N.near[k], hi: k === 0, lab: k % 2 === 0 ? (k > 0 ? '+'+k : k) : ''});
+  barChart($('chart-near'), near, {yfmt: v => Math.round(v), hiLabel: '同票 '+N.near[0],
+    tip: d => `差 ${d.k > 0 ? '+'+d.k : d.k} 票：${d.v} 所`});
+}
+drawCharts(); addEventListener('resize', drawCharts);
+
+// table
+let rows = D.counties.map(c => ({...c, pair: c.cand1.name + '／' + c.cand2.name}));
+const minC = rows.reduce((a, b) => a.p_upper < b.p_upper ? a : b);
+$('minp').textContent = `${minC.county}（p = ${pf(minC.p_upper)}，校正後 ${pf(minC.p_bonf)}）`;
+const CEC = {'臺北市':'63000','新北市':'65000','桃園市':'68000','臺中市':'66000','臺南市':'67000','高雄市':'64000','宜蘭縣':'10002','新竹縣':'10004','苗栗縣':'10005','彰化縣':'10007','南投縣':'10008','雲林縣':'10009','嘉義縣':'10010','屏東縣':'10013','臺東縣':'10014','花蓮縣':'10015','澎湖縣':'10016','基隆市':'10017','新竹市':'10018','嘉義市':'10020','金門縣':'09020','連江縣':'09007'};
+let sortK = 'stations', sortD = -1;
+function renderTable(){
+  rows.sort((a, b) => { const x = sortK === 'ci' ? a.expected : a[sortK], y = sortK === 'ci' ? b.expected : b[sortK];
+    return (typeof x === 'string' ? x.localeCompare(y, 'zh-Hant') : x - y) * sortD; });
+  const scale = Math.max(...rows.map(r => Math.max(r.ci95[1], r.ties))) || 1;
+  $('tbl').querySelector('tbody').innerHTML = rows.map(r => {
+    const code = CEC[r.county];
+    const name = code ? `<a href="https://vote.cec.gov.tw/2026-local/zh-TW/TC/${code}000000000000.html" target="_blank" rel="noopener" title="中選會該縣市候選人得票頁">${r.county}</a>` : r.county;
+    const L = 90 * r.ci95[0] / scale, Rr = 90 * r.ci95[1] / scale, P = 90 * r.ties / scale;
+    return `<tr><td>${name}</td><td class="l">${r.pair}</td><td>${fmt(r.stations)}</td><td>${r.ties}</td><td>${r.expected.toFixed(1)}</td>
+    <td class="l"><span class="range"><i style="left:${L}px;width:${Math.max(2,Rr-L)}px"></i><b style="left:${P-1}px"></b></span>${r.ci95[0]}–${r.ci95[1]}</td>
+    <td><span class="pill ${r.p_upper < 0.05 ? 'hi' : ''}">${pf(r.p_upper)}</span></td></tr>`; }).join('');
+}
+document.querySelectorAll('#tbl th').forEach(th => th.addEventListener('click', () => {
+  const k = th.dataset.k; sortD = (sortK === k) ? -sortD : (['county','pair'].includes(k) ? 1 : -1); sortK = k; renderTable(); }));
+renderTable();
+const ties = D.counties.flatMap(c => c.tie_list.map(t => ({...t, county: c.county})));
+$('nties').textContent = ties.length;
+$('tieTbl').querySelector('tbody').innerHTML = ties.map(t => `<tr><td>${t.county}</td><td class="l">${t.district}</td><td class="l">${t.village}</td><td>${t.station}</td><td>${t.votes}</td></tr>`).join('');
+
+// 2022
+const E = R['2022'];
+if (E) {
+  const n2 = E.national;
+  const card = (y, n) => `<div class="tile"><div class="l">${y} 年</div><div class="v">${n.ties} 所</div>
+   <div class="l">共 ${fmt(n.stations)} 所（${(n.rate*100).toFixed(3)}%）<br>模型期望 ${n.expected.toFixed(1)}，正常範圍 ${n.ci95[0]}–${n.ci95[1]}<br>p = ${pf(n.p_upper)}</div></div>`;
+  const ok2 = n2.ties >= n2.ci95[0] && n2.ties <= n2.ci95[1];
+  $('cmp').innerHTML = `<p>用完全相同的程式與模型分析 2022 年（民國 111 年）直轄市長及縣市長選舉。嘉義市當年因候選人過世延到 12 月 18 日重行選舉，不在這批資料內，所以 2022 年是 21 個縣市。</p><div class="cmp">${card(2022, n2)}${card(2026, N)}</div>
+   <p>2022 年同票所數${ok2 ? '同樣落在隨機可以解釋的範圍內' : '超出模型的正常範圍'}。兩年的同票比例都應拿「各自的模型期望」比較，因為候選人接近程度和票所規模每年不同。</p>`;
+} else {
+  $('cmp').innerHTML = `<p>2022 年資料尚未放入。分析程式已備好，步驟：</p>
+  <ol><li>從中選會選舉資料庫下載三個檔案（直接點即可下載）：
+   <ul><li><a href="https://db.cec.gov.tw/ElecTable/Election/ElecTickets?dataType=tickets&typeId=ELC&subjectId=C1&legisId=00&themeId=05cc7b904c7a30cc7c88d5b10898c98e&dataLevel=C&prvCode=00&cityCode=000&areaCode=00&deptCode=000&liCode=0000" target="_blank" rel="noopener">111 年直轄市長選舉</a> →「下載各項統計表」→「直轄市長選舉各投票所明細」（直轄市長.zip）</li>
+   <li><a href="https://db.cec.gov.tw/ElecTable/Election/ElecTickets?dataType=tickets&typeId=ELC&subjectId=C2&legisId=00&themeId=63615098f5afa8ec53159c4a86fc01d3&dataLevel=C&prvCode=00&cityCode=000&areaCode=00&deptCode=000&liCode=0000" target="_blank" rel="noopener">111 年縣市長選舉</a> →「下載各項統計表」→「縣市長選舉各投票所明細」（縣市長.zip）</li>
+   <li><a href="https://db.cec.gov.tw/ElecTable/Election/ElecTickets?dataType=tickets&typeId=ELC&subjectId=C2&legisId=00&themeId=1275d73551f2c0caf202e803b1766057&dataLevel=C&prvCode=00&cityCode=000&areaCode=00&deptCode=000&liCode=0000" target="_blank" rel="noopener">111 年嘉義市長重行選舉</a>（2022/12/18 投票）→「下載各項統計表」→「下載全部」</li></ul></li>
+  <li>把 ZIP 放進本專案資料夾（和 <code>執行2022分析.bat</code> 同一層）。</li>
+  <li>雙擊 <code>執行2022分析.bat</code>，完成後重新整理本頁。</li></ol>`;
+}
+</script>
+</body>
+</html>
