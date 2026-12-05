@@ -1,0 +1,1 @@
+window.TIE_LINKS = {};
