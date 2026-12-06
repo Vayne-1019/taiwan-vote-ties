@@ -3,491 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>同票的投開票所，多嗎？｜台灣選舉投開票所同票統計檢定</title>
+<title>同票的投開票所，多嗎？</title>
+<meta name="description" content="花蓮 5 個投開票所前兩名同票，很巧嗎？用一分鐘看懂：同票所數在巧合可以解釋的範圍內。">
+<meta property="og:title" content="同票的投開票所，多嗎？">
+<meta property="og:description" content="六場選舉，實際同票 239 所、正常預期約 250 所。一分鐘看懂。">
+<meta property="og:image" content="https://vayne-1019.github.io/taiwan-vote-ties/share/v2/1_question.png">
 <style>
-:root{
-  --bg:#f7f6f3; --card:#ffffff; --ink:#1c1f24; --ink2:#4b5260; --ink3:#7a8190;
-  --line:#e3e1dc; --grid:#ecebe7; --bar:#b9c0cc; --accent:#1f5fbf; --accentSoft:#e9f0fb;
-  --warn:#b3541e; --warnSoft:#fbeee4; --ok:#2f7d4f; --okSoft:#e6f3eb;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#15171b;--card:#1d2026;--ink:#eceef2;--ink2:#b8bec9;--ink3:#8a91a0;
-  --line:#2e323a;--grid:#272a31;--bar:#4a5160;--accent:#6aa0f0;--accentSoft:#1f2a3d;
-  --warn:#e08a55;--warnSoft:#3a271c;--ok:#6cc08f;--okSoft:#1c3024}
-}
+:root{--bg:#f7f6f3;--card:#fff;--ink:#1c1f24;--ink2:#5a6170;--line:#e3e1dc;--bar:#c9ced8;--acc:#1f5fbf;--accS:#e6eefb;--ok:#2f7d4f;--okS:#e3f1e8;--hl:#ffe9a8}
+@media (prefers-color-scheme:dark){:root{--bg:#15171b;--card:#1d2026;--ink:#eceef2;--ink2:#a9b0bc;--line:#2e323a;--bar:#4a5160;--acc:#6aa0f0;--accS:#1f2a3d;--ok:#6cc08f;--okS:#1c3024;--hl:#5a4a1a}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-.wrap{max-width:980px;margin:0 auto;padding:36px 20px 80px}
-nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -20px;padding:8px 20px;display:flex;gap:6px;flex-wrap:wrap;font-size:14px}
-nav.toc a{color:var(--ink2);text-decoration:none;padding:3px 10px;border-radius:99px}
-@media (max-width:700px){nav.toc{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;font-size:13px;padding:6px 12px}}
-nav.toc a:hover{background:var(--grid);color:var(--ink)}
-.kicker{color:var(--ink3);font-size:14px;letter-spacing:.06em}
-h1{font-size:34px;line-height:1.3;margin:6px 0 14px;font-weight:800}
-h2{font-size:24px;margin:60px 0 6px;font-weight:800;border-top:1px solid var(--line);padding-top:30px;scroll-margin-top:50px}
-h2 .lv{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--accentSoft);border-radius:6px;padding:2px 8px;margin-right:8px;vertical-align:4px}
-h3{font-size:18px;margin:28px 0 8px}
-p{margin:0 0 14px;color:var(--ink2)} p strong,li strong,td strong{color:var(--ink)}
-.sub{color:var(--ink3);margin-bottom:18px}
-a{color:var(--accent)}
-.lede{font-size:18px}
-.answer{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;padding:20px 24px;margin:24px 0}
-.answer .big{font-size:20px;font-weight:800;color:var(--ink);margin-bottom:6px}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.tile .v{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.3}
-.tile .l{font-size:13px;color:var(--ink3);line-height:1.5}
-@media (max-width:700px){.tiles{grid-template-columns:repeat(2,1fr)}h1{font-size:27px}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 10px;margin:16px 0}
-.card .t{font-weight:700;color:var(--ink);font-size:15px}
-.card .s{font-size:13px;color:var(--ink3);margin-bottom:6px;line-height:1.6}
-.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0}
-.steps>li{counter-increment:s;position:relative;padding:14px 16px 14px 56px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0}
-.steps>li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;text-align:center;line-height:28px;font-size:14px}
-.callout{background:var(--accentSoft);border-radius:10px;padding:14px 18px;margin:16px 0;color:var(--ink2)}
-.callout b{color:var(--ink)}
-svg text{fill:var(--ink3);font-size:11px;font-family:inherit}
-svg .lab{fill:var(--ink);font-size:12px;font-weight:700}
-.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:9}
-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;line-height:1.5}
-th.l,td.l{text-align:left}
-thead th{color:var(--ink3);font-weight:600;position:sticky;top:0;background:var(--card);z-index:1}
-thead th.sortable{cursor:pointer;user-select:none}
-thead th.sortable:hover{color:var(--ink)}
-thead th.sortable::after{content:" ↕";opacity:.35;font-size:11px}
-thead th.asc::after{content:" ▲";opacity:1;color:var(--accent)}
-thead th.desc::after{content:" ▼";opacity:1;color:var(--accent)}
-.scroll{overflow-x:auto;max-height:620px}
-.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--grid);color:var(--ink2)}
-.pill.hi{background:var(--warnSoft);color:var(--warn)}
-.pill.ok{background:var(--okSoft);color:var(--ok)}
-.range{position:relative;display:inline-block;width:90px;height:10px;vertical-align:middle;margin-right:6px}
-.range i{position:absolute;top:4px;height:2px;background:var(--bar)}
-.range b{position:absolute;top:0;width:3px;height:10px;border-radius:2px;background:var(--accent)}
-details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}
-summary{cursor:pointer;font-weight:700}
-ol,ul{color:var(--ink2);padding-left:22px} li{margin:4px 0}
-.note{font-size:14px;color:var(--ink3)}
-code{background:var(--grid);padding:1px 5px;border-radius:4px;font-size:13px}
-.seg{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0}
-.seg .grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.seg .grp span{font-size:13px;color:var(--ink3);margin-right:2px}
-.seg button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:8px;padding:4px 12px;cursor:pointer}
-.seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.cands{display:grid;gap:6px;margin:10px 0 4px}
-.cand{display:grid;grid-template-columns:140px 1fr 110px;align-items:center;gap:10px;font-size:14px}
-.cand .bar{height:12px;background:var(--grid);border-radius:4px;overflow:hidden}
-.cand .bar i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}
-.cand.top .bar i{background:var(--accent)}
-.cand .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:760px){.two{grid-template-columns:1fr}.cand{grid-template-columns:96px 1fr 90px}}
-.tldr{background:var(--card);border:2px solid var(--ok);border-radius:14px;padding:22px 22px 18px;margin:22px 0 8px}
-.tldr .tag{display:inline-block;background:var(--ok);color:#fff;font-weight:800;font-size:13px;border-radius:6px;padding:2px 10px;letter-spacing:.1em}
-.tldr .one{font-size:24px;font-weight:900;color:var(--ink);line-height:1.45;margin:10px 0 14px}
-.tldr .big3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.tldr .b{border-radius:10px;padding:12px 12px;text-align:center;background:var(--grid)}
-.tldr .b .v{font-size:38px;font-weight:900;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
-.tldr .b .l{font-size:14px;color:var(--ink2)}
-.tldr .b.g{background:var(--okSoft)} .tldr .b.g .v{color:var(--ok)}
-.tldr .why{font-size:17px;color:var(--ink);margin:14px 0 0}
-.rng svg text{font-size:13px}
-.tldr .b .v{white-space:nowrap}
-@media (max-width:600px){.tldr{padding:18px 14px}.tldr .one{font-size:19px}.tldr .big3{gap:6px}.tldr .b{padding:10px 4px}.tldr .b .v{font-size:21px}.tldr .b .l{font-size:12px}.tldr .why{font-size:15px}}
-.verdict{display:inline-block;font-weight:800;padding:2px 10px;border-radius:6px;background:var(--okSoft);color:var(--ok)}
-.verdict.bad{background:var(--warnSoft);color:var(--warn)}
-dl.gloss dt{font-weight:800;color:var(--ink);margin-top:12px}
-dl.gloss dd{margin:2px 0 0;color:var(--ink2)}
-.src li{margin:8px 0}
-footer{margin-top:60px;font-size:13px;color:var(--ink3)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 60px}
+section{padding:56px 0 44px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.step{font-size:14px;font-weight:800;color:var(--acc);letter-spacing:.12em}
+h1{font-size:40px;line-height:1.3;margin:12px 0 18px;font-weight:900}
+h2{font-size:30px;line-height:1.35;margin:8px 0 16px;font-weight:900}
+p{margin:0 0 14px;color:var(--ink2)} p b{color:var(--ink)}
+.huge{font-size:96px;font-weight:900;line-height:1;color:var(--acc);text-align:center;margin:28px 0 8px;font-variant-numeric:tabular-nums}
+.huge small{font-size:40px}
+.under{text-align:center;font-size:22px;font-weight:800;color:var(--ink);margin-bottom:22px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.pair div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 10px;text-align:center}
+.pair .v{font-size:54px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.pair .l{font-size:15px;color:var(--ink2)}
+.pair .act .v{color:var(--acc)}
+.verdict{background:var(--okS);color:var(--ok);border-radius:14px;padding:16px;text-align:center;font-size:26px;font-weight:900}
+.tbl{width:100%;border-collapse:separate;border-spacing:0 8px;font-variant-numeric:tabular-nums}
+.tbl th{font-size:14px;color:var(--ink2);font-weight:600;text-align:center}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{background:var(--card);padding:10px 8px;text-align:center;font-size:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tbl td:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px;font-size:17px;font-weight:700}
+.tbl td:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0;color:var(--ink2)}
+.tbl td.t{font-weight:900}
+.tbl td.t span{background:var(--hl);border-radius:6px;padding:2px 8px}
+.tbl small{display:block;font-size:12px;color:var(--ink2);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:18px auto;max-width:420px}
+.grid i{aspect-ratio:2/1;background:var(--bar);border-radius:3px}
+.grid i.on{background:var(--acc)}
+.bars{margin:18px 0}
+.bar{display:grid;grid-template-columns:92px 1fr 64px;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.bar .tr{display:grid;gap:3px}
+.bar .tr i{display:block;height:11px;border-radius:0 4px 4px 0}
+.bar .e{background:var(--bar)} .bar .a{background:var(--acc)}
+.bar .n{font-variant-numeric:tabular-nums;color:var(--ink2);font-size:14px;text-align:right}
+.legend{font-size:14px;color:var(--ink2)} .legend b{display:inline-block;width:14px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:0}
+.cta{display:block;text-align:center;background:var(--acc);color:#fff;text-decoration:none;font-size:22px;font-weight:900;border-radius:14px;padding:18px;margin:26px 0 14px}
+.links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.links a{color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;text-decoration:none;font-size:16px}
+.note{font-size:14px;color:var(--ink2)}
+footer{font-size:13px;color:var(--ink2);text-align:center;padding-top:20px}
+@media (max-width:480px){body{font-size:17px}h1{font-size:32px}h2{font-size:25px}.huge{font-size:72px}.pair .v{font-size:42px}.tbl td{font-size:17px;padding:9px 4px}.tbl td:first-child{font-size:15px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <div class="kicker">台灣選舉 · 投開票所層級的統計檢定 · 2016–2026 共六場選舉</div>
-  <h1>兩位候選人在同一個投開票所，<br>得票剛好一模一樣。這種情形算多嗎？</h1>
-  <p class="lede">2026 年縣市長選舉後，有人發現：全臺有 <b id="h-ties"></b> 個投開票所的前兩名候選人票數完全相同，覺得「這也太巧了」。這個網站用數學算出：<b>如果一切都只是巧合，本來就該出現幾所？</b>再拿真實數字來比。</p>
-</header>
 
-<section class="tldr" aria-label="懶人包">
-  <span class="tag">懶人包</span>
-  <div class="one">同票的投開票所看起來很多，但其實是正常的。<br>六場選舉（總統 3 場、縣市長 3 場）每一場都在正常範圍內。</div>
-  <div class="big3">
-    <div class="b"><div class="v" id="z-obs"></div><div class="l">2026 實際同票</div></div>
-    <div class="b"><div class="v" id="z-exp"></div><div class="l">正常情況下預期</div></div>
-    <div class="b g"><div class="v">✓ 正常</div><div class="l">在正常範圍內</div></div>
-  </div>
-  <p class="why">為什麼？全臺有一萬八千多個投開票所，很多所只有兩三百票，兩人實力接近時，剛好平手本來就常見。就像一班 23 人，有兩人同天生日的機會超過一半。</p>
-  <p class="note" style="margin:10px 0 0">分享圖：<a href="share/1_conclusion.png" target="_blank">結論</a>・<a href="share/2_history.png" target="_blank">歷屆比較</a>・<a href="share/3_why.png" target="_blank">為什麼不稀奇</a><br>說故事版（6 張）：<a href="share/v2/1_question.png" target="_blank">1</a>・<a href="share/v2/2_table.png" target="_blank">2</a>・<a href="share/v2/3_one_station.png" target="_blank">3</a>・<a href="share/v2/4_hualien.png" target="_blank">4</a>・<a href="share/v2/5_all_taiwan.png" target="_blank">5</a>・<a href="share/v2/6_website.png" target="_blank">6</a></p>
+<section>
+  <div class="step">2026 縣長選舉</div>
+  <h1>花蓮有 5 個投開票所，前兩名票數一模一樣。<br><span style="color:var(--acc)">很巧嗎？</span></h1>
+  <p>同一個投開票所裡，兩位候選人拿到完全相同的票數，聽起來很不可思議。我們用數學算一算：<b>如果一切都只是巧合，本來會有幾所？</b></p>
+  <p class="note">一分鐘看完，往下滑 ↓</p>
 </section>
 
-<div class="card rng">
-  <div class="t">歷屆一眼看懂：每一場的同票所數，都落在「正常範圍」裡</div>
-  <div class="s">灰色橫條＝如果只是巧合，100 次裡有 95 次會落在這裡；黑點＝實際發生的所數。</div>
-  <svg id="chart-range" width="100%" height="300" role="img" aria-label="六場選舉實際同票所數與正常範圍"></svg>
-</div>
+<section>
+  <div class="step">① 先看這 5 所</div>
+  <h2>前兩名剛好平手，第三名也不少</h2>
+  <table class="tbl" id="tbl"></table>
+  <p>黃色是剛好平手的兩人。這是一場<b>三強選舉</b>：第三名也拿了不少票。</p>
+</section>
 
-<nav class="toc">
-  <a href="#s1">一、三十秒看懂</a><a href="#s2">二、怎麼算出「該有幾所」</a><a href="#s3">三、花蓮與澎湖</a>
-  <a href="#s4">四、各場選舉總覽</a><a href="#s5">五、整體評估與資料檢查</a><a href="#s6">六、給想深入的人</a><a href="#s7">名詞小辭典</a>
-</nav>
+<section>
+  <div class="step">② 直覺：只看一所</div>
+  <h2>像這樣的票所，平手並不罕見</h2>
+  <p id="one-lead"></p>
+  <div class="huge" id="one-n"></div>
+  <div class="under">就有 1 所剛好平手</div>
+  <div class="grid" id="grid" aria-hidden="true"></div>
+  <p>兩人實力越接近、票所越小，平手就越容易。</p>
+</section>
 
-<!-- ================= 一 ================= -->
-<h2 id="s1"><span class="lv">入門</span>一、三十秒看懂</h2>
-<div class="answer" id="answer"></div>
-<div class="tiles">
-  <div class="tile"><div class="v" id="t-obs"></div><div class="l">2026 實際同票所數</div></div>
-  <div class="tile"><div class="v" id="t-exp"></div><div class="l">純屬巧合時「平均會有」幾所</div></div>
-  <div class="tile"><div class="v" id="t-ci"></div><div class="l">純屬巧合時，常見的範圍</div></div>
-  <div class="tile"><div class="v" id="t-all"></div><div class="l">六場選舉合計：實際／預期</div></div>
-</div>
-<p>白話來說：<strong>同票看起來很巧，但全臺投開票所有一萬八千多個，巧合累積起來，本來就會出現幾十所。</strong>實際數字和「純巧合」算出來的數字幾乎一樣，所以從「同票所數」這個角度，看不出異常。</p>
-<div class="callout" id="pbox" style="background:var(--okSoft)"><b>本站常出現的「巧合機會（p 值）」是什麼？</b><br>
-假設一切正常、純靠運氣，會出現「跟實際一樣多、甚至更多同票所」的機會。<br>
-・<b>p = 0.55</b>：一半以上的機會，<b>完全不稀奇</b>。<br>
-・<b>p = 0.12</b>：大約 8 次有 1 次，<b>不算少見</b>。<br>
-・通常要 <b>小於 0.05（20 次才 1 次）</b>，才算「巧合不太能解釋，值得查」。<br>
-<b>擲骰子比喻：</b>擲一顆骰子出現 6 點，機會是 1/6 ≈ 0.17，沒人會覺得骰子有問題；連擲兩次都是 6 點約 0.03，才開始讓人懷疑骰子動過手腳。</div>
-<div class="callout"><b>生活裡的例子：</b>一班 23 個同學，有兩人同一天生日的機會其實超過一半。單看兩個人，同天生日很罕見；但人一多、可以配對的組合一多，「巧合」就變得很常見。同票所也是一樣的道理。</div>
+<section>
+  <div class="step">③ 怎麼算</div>
+  <h2>把每一所的機會加起來</h2>
+  <p>我們用<b>同一個鄉鎮其他投開票所的實際結果</b>，估計每一所兩人大概各拿幾成、各所之間差多少，算出每一所「剛好平手」的機會。</p>
+  <p>花蓮有 <b id="hl-st"></b> 個投開票所，每所的機會加起來，就是「正常情況下會有幾所同票」。</p>
+</section>
 
-<!-- ================= 二 ================= -->
-<h2 id="s2"><span class="lv">基礎</span>二、怎麼算出「應該有幾所」</h2>
-<p class="sub">不需要任何統計背景，照著四個步驟看就好。</p>
-<ol class="steps">
-<li><strong>先看一個投開票所。</strong>假設某所甲、乙兩人合計拿到 400 票，而且兩人實力差不多（像丟硬幣，一半一半）。甲剛好拿到 200 票、和乙平手的機會，算出來大約是 <strong>4%</strong>，也就是每 25 所大概會有 1 所。</li>
-<li><strong>真實世界沒那麼「剛好一半」。</strong>每個村里的支持度不同，有的地方甲強、有的地方乙強；兩人在全縣也不一定勢均力敵。差距越大，平手越難。所以真實的同票機會，每所大多只有 <strong>0.1%～2%</strong>。我們用<strong>同一個鄉鎮市區其他投開票所的實際結果</strong>，估計每一所「甲大概拿幾成、各所之間差異多大」，再算出這一所剛好平手的機率。</li>
-<li><strong>把一萬八千多所加起來。</strong>每所的機率都很小，但全部加總，就是「純屬巧合時，平均會有幾所同票」。2026 年算出來是 <strong id="st-exp"></strong> 所。</li>
-<li><strong>算出「正常範圍」，再和實際比。</strong>巧合每次的結果都會有點不同，有時多幾所、有時少幾所。我們算出：純屬巧合時，有 95% 的機會會落在 <strong id="st-ci"></strong> 所之間。實際是 <strong id="st-obs"></strong> 所，<strong>落在範圍內</strong>。</li>
-</ol>
+<section>
+  <div class="step">④ 花蓮的結果</div>
+  <h2>預期約 <span id="hl-exp"></span> 所，實際 <span id="hl-obs"></span> 所</h2>
+  <div class="huge" id="hl-per"></div>
+  <div class="under">碰到「5 所以上」的機會，大約每 <span id="hl-every"></span> 次選舉就有 1 次</div>
+  <p>原因很單純：前兩名全縣只差 <b id="hl-gap"></b> 個百分點，第三名又分走票，讓每所兩人合計的票變少。這兩點都讓平手更容易發生。</p>
+  <p class="note">統計上常說的「p 值」就是這個機會。通常要小於 5%（20 次才 1 次）才算可疑；這裡約 <span id="hl-pp"></span>，屬於正常。</p>
+</section>
 
-<div class="card">
-  <div class="t">圖一：如果只是巧合，2026 年全臺會出現幾所同票？</div>
-  <div class="s">每根灰色長條代表「出現這麼多所同票」的機會有多大。越高代表越常見。藍色是真實的結果，落在最常見的中間地帶。把滑鼠移到長條上可以看數字。</div>
-  <svg id="chart-dist" width="100%" height="230" role="img" aria-label="同票所數的機率分布"></svg>
-</div>
-
-<h3>另一個完全不靠公式的檢查</h3>
-<p>如果真的有人刻意把票數「做成」平手，那麼「差 0 票」的投開票所，應該會比「差 1 票」「差 2 票」的多出一截。我們把每一所的票差都排出來看：</p>
-<div class="card">
-  <div class="t">圖二：2026 年全臺，前兩名差幾票的投開票所各有幾所</div>
-  <div class="s">橫軸是票差（第一名減第二名），中間藍色是「差 0 票」，也就是同票。它和左右兩邊的高度差不多，沒有突然冒高。</div>
-  <svg id="chart-near" width="100%" height="230" role="img" aria-label="前兩名票差的所數分布"></svg>
-</div>
-<p>差 ±1 到 ±5 票的投開票所，平均每一種有 <strong id="near-exp"></strong> 所；差 0 票的有 <strong id="near-obs"></strong> 所。兩者幾乎一樣，和上面的公式結論一致。</p>
-
-<!-- ================= 三 ================= -->
-<h2 id="s3"><span class="lv">重點調查</span>三、花蓮與澎湖：比例最高的兩個縣，正常嗎？</h2>
-<p class="sub">這兩縣的同票比例在 2026 年排前兩名，花蓮更是三強鼎立、不是單純一對一，所以特別拿出來細看。</p>
-<div id="focus"></div>
-
-<!-- ================= 四 ================= -->
-<h2 id="s4"><span class="lv">資料</span>四、各場選舉總覽</h2>
-<p class="sub">用同一套方法分析六場選舉。先選類別與年份，下面的數字、圖表和表格都會跟著換。</p>
-<div class="seg" id="seg"></div>
-<div class="tiles" id="ds-tiles"></div>
-<div class="card">
-  <div class="t" id="ds-dist-t"></div>
-  <div class="s">灰色是純巧合時的機會分布，藍色是實際。</div>
-  <svg id="ds-dist" width="100%" height="200" role="img" aria-label="該場選舉同票所數分布"></svg>
-</div>
-<h3>各縣市</h3>
-<p class="note">每縣市比較的是該縣市總票數的第一、二名。點表頭可以排序（▲ 由小到大，▼ 由大到小）。「巧合機會」怎麼看，請見<a href="#pbox">上方說明框</a>。縣市名稱連到中選會資料頁。</p>
-<div class="card" style="padding:0"><div class="scroll"><table id="tbl">
-<thead><tr>
- <th data-k="county" class="l sortable">縣市</th><th data-k="pair" class="l sortable">比較的兩位候選人</th>
- <th data-k="gap_pct" class="sortable">兩人差距</th>
- <th data-k="stations" class="sortable">投開票所</th><th data-k="ties" class="sortable">實際同票</th><th data-k="rate" class="sortable">同票比例</th><th data-k="expected" class="sortable">巧合預期</th>
- <th data-k="ci" class="l sortable">正常範圍（藍點為實際）</th><th data-k="p_upper" class="sortable">巧合機會<br><span class="note">p 值，越小越可疑</span></th>
-</tr></thead><tbody></tbody></table></div></div>
-<p class="note" id="ds-multi"></p>
-
-<h3>同票投開票所清單</h3>
-<p class="note">「中選會」欄連到中選會選舉資料庫的村里頁，頁面逐所列出票數，找「第 N 投開票所」即可。2026、2022 每一筆都已核對票數相符；2018 與總統選舉暫時連到該類選舉的資料庫首頁。</p>
-<div class="card" style="padding:0"><div class="scroll"><table id="tieTbl"><thead><tr>
- <th data-k="county" class="l sortable">縣市</th><th data-k="district" class="l sortable">鄉鎮市區</th><th data-k="village" class="l sortable">村里</th>
- <th data-k="station" class="sortable">所別</th><th data-k="votes" class="sortable">兩人各得</th><th data-k="prob" class="sortable">這所剛好平手的機會<br><span class="note">正常情況下</span></th><th class="l">中選會</th>
-</tr></thead><tbody></tbody></table></div></div>
-
-<!-- ================= 五 ================= -->
-<h2 id="s5"><span class="lv">總評</span>五、整體評估與資料檢查</h2>
-<h3>六場選舉並排</h3>
-<div class="card" style="padding:0"><div class="scroll"><table id="ovTbl"><thead><tr>
- <th class="l">選舉</th><th>縣市</th><th>投開票所</th><th>實際同票</th><th>巧合預期</th><th class="l">正常範圍</th><th>巧合機會<br><span class="note">p 值，越小越可疑</span></th><th>任兩強同票<br><span class="note">實際／預期</span></th><th class="l">判讀</th>
-</tr></thead><tbody></tbody></table></div></div>
-<p id="ov-text"></p>
-
-<h3>資料本身是否合理</h3>
-<ul id="checks"></ul>
-
-<!-- ================= 六 ================= -->
-<h2 id="s6"><span class="lv">進階</span>六、給想深入的人：方法細節</h2>
-<details open><summary>虛無模型：Beta-Binomial</summary>
-<ol>
-<li>每縣市取全區總票數前兩名，記第 <i>i</i> 所兩人得票為 <i>a<sub>i</sub></i>、<i>b<sub>i</sub></i>，合計 <i>m<sub>i</sub></i> = <i>a<sub>i</sub></i> + <i>b<sub>i</sub></i>，並把 <i>m<sub>i</sub></i> 視為已知（條件化）。</li>
-<li>假設 <i>a<sub>i</sub></i> ~ BetaBinomial(<i>m<sub>i</sub></i>, α, β)：等於每所有自己的支持率 <i>p<sub>i</sub></i> ~ Beta(α, β)，再依二項分布投票。這樣就把「地方差異」（過度離散）放進模型。</li>
-<li>α、β 用同一鄉鎮市區各所以動差法估計：平均支持率 p̂ = Σa / Σm；組內相關 ρ 由 Σ(s<sub>i</sub> − p̂)² = p̂(1−p̂)Σ[1/m<sub>i</sub> + ρ(1 − 1/m<sub>i</sub>)] 解出，s<sub>i</sub> = a<sub>i</sub>/m<sub>i</sub>；α+β = (1−ρ)/ρ。鄉鎮市區少於 8 所時 ρ 改用全縣市估計。</li>
-<li>同票機率 P<sub>i</sub> = P(a<sub>i</sub> = m<sub>i</sub>/2)，m<sub>i</sub> 為奇數時為 0。</li>
-<li>同票總數 T = Σ Bernoulli(P<sub>i</sub>) 服從 Poisson-binomial 分布，用動態規劃精確算出全分布，得到期望、95% 範圍（2.5%～97.5% 分位數）與單尾 p 值 P(T ≥ 實際)。</li>
-</ol></details>
-<details><summary>交叉檢查與敏感度</summary>
-<ul>
-<li><strong>鄰近差距法</strong>：d = a − b 在 0 附近應平滑；d = 0 的所數應約等於 d = ±1…±5 這 10 個值的平均所數。d 與 m 同奇偶，但偶數 m 的所落在偶數 d 的機率也相對加倍，整體平均後抵銷。</li>
-<li><strong>改用縣市層級估參數</strong>：2026 年期望 <span id="m-cty"></span> 所，結論不變。</li>
-<li><strong>最簡單模型（無地方差異）</strong>：花蓮會預期 7.6 所，這是偏高的上限；實際 5 所仍低於它。</li>
-<li><strong>任兩強同票</strong>：對得票率 ≥ 5% 的每一對候選人都做同樣檢定，處理三強或多強的縣市。</li>
-<li><strong>多重比較</strong>：每場 21～22 個縣市、六場選舉，共約 130 次檢定；即使全部正常，也預期約 6～7 次 p &lt; 0.05。本站以 Bonferroni 校正（p × 縣市數）判斷單一縣市是否顯著。</li>
-</ul></details>
-<details><summary>限制</summary>
-<ul>
-<li>p̂、ρ 的估計包含該所自身；以鄉鎮市區通常數十所而言影響很小。</li>
-<li>假設各所獨立。相鄰投開票所可能相關，這主要影響變異而非期望值。</li>
-<li>這份分析只檢驗「同票所數」這一項指標。結果正常，不代表證明了沒有任何計票錯誤；結果異常，也只代表值得查證，不等於舞弊。本站不做任何政治推論。</li>
-</ul></details>
-
-<h2 id="s7"><span class="lv">辭典</span>名詞小辭典</h2>
-<dl class="gloss">
-<dt>投開票所</dt><dd>選民投票、當場開票的地點，通常設在學校、活動中心。每所會公布各候選人得票。</dd>
-<dt>同票所</dt><dd>本站定義：該縣市總票數第一、二名的兩位候選人，在這一所得票完全一樣（不含兩人都 0 票）。</dd>
-<dt>巧合預期（期望值）</dt><dd>假設一切都是隨機、沒有人動手腳，重複無數次「選舉」，平均會出現幾所同票。</dd>
-<dt>正常範圍（95% 範圍）</dt><dd>純屬巧合時，每 100 次大約有 95 次會落在這個區間。實際數字落在區間內，就是「巧合可以解釋」。</dd>
-<dt>p 值</dt><dd>假設純屬巧合，出現「跟實際一樣多、或更多」同票所的機會。p 值很小（例如小於 0.05，也就是 5%）才代表「巧合很難解釋」；p 值 0.5 就是一半的機會，非常普通。</dd>
-<dt>多重比較</dt><dd>同時檢查很多個縣市，總會有幾個「看起來偏高」。就像丟 20 次硬幣，總有一段連續正面。所以要把檢查的次數算進去再判斷。</dd>
-</dl>
-
-<h2>資料來源（皆已實際開啟確認）</h2>
-<ul class="src">
-<li><a href="https://vote.cec.gov.tw/2026-local/zh-TW/index.html" target="_blank" rel="noopener">中選會：115 年（2026）地方公職人員選舉</a>→「各投票所結果下載 (ZIP)」。</li>
-<li><a href="https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html" target="_blank" rel="noopener">中選會 2026 計票查詢網站</a>：選「直轄市長 縣市長」→「候選人得票數」→ 縣市。</li>
-<li><a href="https://db.cec.gov.tw/ElecTable/Election?type=Mayor" target="_blank" rel="noopener">中選會選舉資料庫：直轄市長</a>、<a href="https://db.cec.gov.tw/ElecTable/Election?type=CountyMayor" target="_blank" rel="noopener">縣市長</a>（2018、2022，點年份 →「下載各項統計表」→ 各投票所明細）。</li>
-<li><a href="https://db.cec.gov.tw/ElecTable/Election?type=President" target="_blank" rel="noopener">中選會選舉資料庫：總統副總統</a>（2016、2020、2024）。</li>
-</ul>
-<footer>本站只做統計檢定，不做任何政治推論。資料來源為中央選舉委員會公開資料。資料產生時間：<span id="gen"></span>。方法說明另見 <a href="https://github.com/Vayne-1019/taiwan-vote-ties/blob/main/README.md">README</a>。</footer>
-</div>
-<div class="tip" id="tip"></div>
-
-<script src="results_all.js?v=20261205e"></script>
-<script src="tie_links.js?v=20261205e"></script>
-<script>
-const ALL = window.ALL, LINKS = window.TIE_LINKS || {};
-const $ = id => document.getElementById(id);
-const fmt = n => Math.round(n).toLocaleString('zh-TW');
-const pf = p => p < 0.001 ? '< 0.001' : p.toFixed(3);
-const pct = p => (p * 100 < 1 ? (p * 100).toFixed(1) : Math.round(p * 100)) + '%';
-const DS = Object.fromEntries(ALL.datasets.map(d => [d.id, d]));
-const label = d => `${d.year} ${d.kind_label}`;
-const M26 = DS['mayor_2026'], N = M26.national, O = ALL.overall;
-const inR = (x, ci) => x >= ci[0] && x <= ci[1];
-const pWord = p => p < .05 ? '少見，值得查' : p < .2 ? '不算少見' : '很常見';
-const pCell = p => `<span class="pill ${p < .05 ? 'hi' : 'ok'}">${pf(p)}</span><br><span class="note">${pWord(p)}</span>`;
-const pTxt = p => `巧合機會 p = ${pf(p)}，${p >= .2 ? '純靠運氣就很常出現' : p >= .05 ? '大約每 ' + Math.round(1/p) + ' 次就有 1 次，不算少見' : '20 次不到 1 次，值得查'}`;
-const every = q => q > 0 ? `約每 ${Math.round(1/q).toLocaleString('zh-TW')} 所有 1 所` : '—';
-const probCell = q => `${(q*100).toFixed(1)}%<br><span class="note">${every(q)}</span>`;
-$('gen').textContent = ALL.generated;
-
-// ---------- 一
-$('h-ties').textContent = N.ties;
-$('t-obs').textContent = N.ties; $('t-exp').textContent = N.expected.toFixed(1);
-$('t-ci').textContent = N.ci95[0] + '～' + N.ci95[1]; $('t-all').innerHTML = `${O.ties}<span style="font-size:18px;color:var(--ink3)">／${O.expected.toFixed(0)}</span>`;
-$('answer').innerHTML = `<div class="big">答案：${inR(N.ties, N.ci95) ? '在巧合可以解釋的範圍內，屬於正常現象。' : '超出巧合的正常範圍，值得進一步查證。'}</div>
-<p style="margin:0">2026 年全臺 ${fmt(N.stations)} 個投開票所，實際同票 <strong>${N.ties} 所</strong>；純屬巧合時平均會有 <strong>${N.expected.toFixed(1)} 所</strong>，常見範圍 ${N.ci95[0]}～${N.ci95[1]} 所。
-回頭看 2016 到 2026 年共 ${O.elections} 場選舉，合計實際 ${O.ties} 所、巧合預期 ${O.expected.toFixed(0)} 所，也完全吻合。</p>`;
-
-// ---------- 二
-$('st-exp').textContent = N.expected.toFixed(1); $('st-ci').textContent = N.ci95[0] + '～' + N.ci95[1]; $('st-obs').textContent = N.ties;
-const nearAvg = d => [-5,-4,-3,-2,-1,1,2,3,4,5].reduce((s, k) => s + d.near[k], 0) / 10;
-$('near-exp').textContent = nearAvg(N).toFixed(1); $('near-obs').textContent = N.near[0];
-$('m-cty').textContent = N.expected_countylevel.toFixed(1);
-
-const tip = $('tip');
-function showTip(e, html){tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 12, innerWidth - 220) + 'px'; tip.style.top = (e.clientY - 38) + 'px';}
-function hideTip(){tip.style.opacity = 0}
-function barChart(svg, data, opt){
-  const W = svg.clientWidth || 880, H = +svg.getAttribute('height'), m = {l:40, r:10, t:22, b:28};
-  const iw = W - m.l - m.r, ih = H - m.t - m.b;
-  const max = Math.max(...data.map(d => d.v), 1e-9) * 1.15, bw = iw / data.length;
-  let s = '';
-  for (let i = 0; i <= 4; i++){ const v = max * i / 4, y = m.t + ih - ih * v / max;
-    s += `<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${m.l-6}" y="${y+4}" text-anchor="end">${opt.yfmt(v)}</text>`; }
-  data.forEach((d, i) => {
-    const h = ih * d.v / max, x = m.l + i * bw + 1, y = m.t + ih - h, w = Math.max(1, bw - 2), r = Math.min(4, w/2, h);
-    s += `<path d="M${x},${m.t+ih} V${y+r} q0,-${r} ${r},-${r} H${x+w-r} q${r},0 ${r},${r} V${m.t+ih} Z" fill="${d.hi ? 'var(--accent)' : 'var(--bar)'}"/>`;
-    s += `<rect x="${m.l + i*bw}" y="${m.t}" width="${bw}" height="${ih}" fill="transparent" data-i="${i}"/>`;
-    if (d.lab !== '') s += `<text x="${x+w/2}" y="${m.t+ih+16}" text-anchor="middle">${d.lab}</text>`;
-    if (d.hi) s += `<text class="lab" x="${x+w/2}" y="${Math.max(12, y-6)}" text-anchor="middle">${opt.hiLabel}</text>`;
-  });
-  s += `<line x1="${m.l}" x2="${W-m.r}" y1="${m.t+ih}" y2="${m.t+ih}" stroke="var(--line)"/>`;
-  svg.innerHTML = s;
-  svg.querySelectorAll('rect[data-i]').forEach(el => { el.addEventListener('mousemove', e => showTip(e, opt.tip(data[+el.dataset.i]))); el.addEventListener('mouseleave', hideTip); });
-}
-function distData(pmf, obs, ci){
-  const lo = Math.max(0, ci[0] - Math.max(4, Math.round((ci[1]-ci[0]) * .4))), hi = ci[1] + Math.max(4, Math.round((ci[1]-ci[0]) * .4));
-  const step = hi - lo > 40 ? 10 : hi - lo > 15 ? 5 : 1, out = [];
-  for (let k = lo; k <= Math.max(hi, obs + 1); k++) out.push({k, v: pmf[k] || 0, hi: k === obs, lab: k % step === 0 ? k : ''});
-  return out;
-}
-const distOpt = obs => ({yfmt: v => (v*100).toFixed(v < .05 ? 1 : 0) + '%', hiLabel: '實際 ' + obs, tip: d => `同票 ${d.k} 所的機會：${(d.v*100).toFixed(2)}%`});
-function nearData(near){ const out = []; for (let k = -10; k <= 10; k++) out.push({k, v: near[k], hi: k === 0, lab: k % 2 === 0 ? (k > 0 ? '+' + k : k) : ''}); return out; }
-const nearOpt = obs => ({yfmt: v => Math.round(v), hiLabel: '同票 ' + obs, tip: d => `差 ${d.k > 0 ? '+' + d.k : d.k} 票：${d.v} 所`});
-function drawTop(){ barChart($('chart-dist'), distData(N.pmf, N.ties, N.ci95), distOpt(N.ties)); barChart($('chart-near'), nearData(N.near), nearOpt(N.near[0])); }
-
-// ---------- 連結
-const CEC26 = {'臺北市':'63000','新北市':'65000','桃園市':'68000','臺中市':'66000','臺南市':'67000','高雄市':'64000','宜蘭縣':'10002','新竹縣':'10004','苗栗縣':'10005','彰化縣':'10007','南投縣':'10008','雲林縣':'10009','嘉義縣':'10010','屏東縣':'10013','臺東縣':'10014','花蓮縣':'10015','澎湖縣':'10016','基隆市':'10017','新竹市':'10018','嘉義市':'10020','金門縣':'09020','連江縣':'09007'};
-const SIX = ['臺北市','新北市','桃園市','臺中市','臺南市','高雄市'];
-function countyLink(ds, county){
-  if (ds.id === 'mayor_2026' && CEC26[county]) return `https://vote.cec.gov.tw/2026-local/zh-TW/TC/${CEC26[county]}000000000000.html`;
-  if (ds.kind === 'president') return 'https://db.cec.gov.tw/ElecTable/Election?type=President';
-  return 'https://db.cec.gov.tw/ElecTable/Election?type=' + (SIX.includes(county) ? 'Mayor' : 'CountyMayor');
-}
-function tieLink(ds, t){
-  const L = LINKS[ds.id] || {}, k = [t.county, t.district, t.village, t.station].join('|');
-  const hit = L[k];
-  if (hit && hit.url) { const lv = hit.note ? `村里頁（第 ${t.station} 所）` : ({station:'該所票數', village:'該村里票數', district:'該鄉鎮票數'}[hit.level] || '官方頁面');
-    return `<a href="${hit.url}" target="_blank" rel="noopener" title="${hit.note || ''}">${lv}</a>${hit.verified === false ? ' <span class="note">(未驗證)</span>' : ''}`; }
-  return `<a href="${countyLink(ds, t.county)}" target="_blank" rel="noopener" class="note">縣市頁</a>`;
-}
-
-// ---------- 三 花蓮、澎湖
-function candBars(c){
-  const max = c.candidates[0].share;
-  return '<div class="cands">' + c.candidates.filter(x => x.share >= .01).map((x, i) => `<div class="cand ${i < 2 ? 'top' : ''}"><div>${x.name}<span class="note"> ${x.party || ''}</span></div>
-   <div class="bar"><i style="width:${x.share / max * 100}%"></i></div><div class="n">${(x.share*100).toFixed(2)}%</div></div>`).join('') + '</div>';
-}
-const FOCUS_TEXT = {
- '花蓮縣': c => `<p><strong>花蓮的特殊之處：前兩名幾乎五五波，而且還有一位強勢的第三人。</strong>游淑貞與張峻全縣只差 ${c.gap_pct.toFixed(2)} 個百分點，魏嘉賢也拿下約四分之一的票。</p>
-  <p>這兩點都會讓同票<strong>本來就比較容易</strong>發生：</p>
-  <ul><li><strong>前兩名越接近，越容易平手。</strong>就像兩個實力相當的隊伍，打成平手的機會比強弱懸殊的隊伍高得多。</li>
-  <li><strong>第三人分走票，讓「前兩名合計」變少。</strong>同票的條件是甲、乙兩人票數相等；兩人合計票數越少，「剛好相等」越容易。花蓮每所前兩名合計的中位數只有 ${c.median_pair_votes} 票。</li></ul>
-  <p>模型已經把這兩點算進去：以實際同票的那 5 所來說，每所的同票機率約 1.3%～2.3%，在全臺屬於偏高。全縣 ${c.stations} 所加起來，巧合預期約 <strong>${c.expected.toFixed(1)} 所</strong>，正常範圍 ${c.ci95[0]}～${c.ci95[1]} 所。實際 <strong>${c.ties} 所</strong>，在範圍內（${pTxt(c.p_upper)}）。</p>`,
- '澎湖縣': c => `<p><strong>澎湖的特殊之處：投開票所很小，有些離島的所只有幾十票。</strong>全縣只有 ${c.stations} 所，所以只要出現 2 所同票，比例就會跳到 1.65%，排全臺第一。</p>
-  <p>小縣的「比例」本來就容易大起大落：分母小，多一所少一所，比例就差很多。所以要看的是「實際所數」和「巧合預期所數」的比較，而不是比例。</p>
-  <p>其中望安鄉西坪村那一所，前兩名各只拿 10 票，全所有效票才 25 票。這麼小的所，平手機率高達約 16%，同票一點也不奇怪。</p>
-  <p>巧合預期 <strong>${c.expected.toFixed(2)} 所</strong>，正常範圍 ${c.ci95[0]}～${c.ci95[1]} 所，實際 <strong>${c.ties} 所</strong>（${pTxt(c.p_upper)}）。</p>`
-};
-function focusBlock(name){
-  const c = M26.counties.find(x => x.county === name);
-  const hist = ALL.history[name];
-  const tieRows = c.tie_list.map(t => `<tr><td class="l">${t.district}${t.village}</td><td>第 ${t.station} 所</td>
-    <td class="l">${t.all_votes.map((v, i) => `<span title="${c.candidates[i].name}">${i < 2 ? '<strong>' + v + '</strong>' : v}</span>`).join(' ／ ')}</td>
-    <td>${probCell(t.prob)}</td><td class="l">${tieLink(M26, {...t, county: name})}</td></tr>`).join('');
-  const pairRows = c.pairs.map(p => `<tr><td class="l">${p.a} vs ${p.b}</td><td>${p.ties}</td><td>${p.expected.toFixed(2)}</td><td>${p.ci95[0]}～${p.ci95[1]}</td><td>${pCell(p.p_upper)}</td><td class="l note">${p.stations.join('、') || '—'}</td></tr>`).join('');
-  const histRows = hist.map(h => `<tr><td class="l">${h.year} ${h.kind_label}</td><td>${h.stations}</td><td>${h.ties}</td><td>${h.expected.toFixed(2)}</td><td>${h.ci95[0]}～${h.ci95[1]}</td><td>${pCell(h.p_upper)}</td></tr>`).join('');
-  const pt = c.pairs_total;
-  return `<div class="card"><h3 style="margin-top:4px">${name}：<span class="verdict ${inR(c.ties, c.ci95) ? '' : 'bad'}">${inR(c.ties, c.ci95) ? '屬正常範圍' : '超出正常範圍'}</span></h3>
-  <div class="t">2026 候選人全縣得票率</div>${candBars(c)}
-  ${FOCUS_TEXT[name](c)}
-  <div class="two">
-   <div><div class="t">巧合時會有幾所同票？（藍＝實際）</div><svg id="fd-${name}" width="100%" height="170"></svg></div>
-   <div><div class="t">前兩名差幾票的所數（藍＝差 0 票）</div><svg id="fn-${name}" width="100%" height="170"></svg></div>
+<section>
+  <div class="step">⑤ 放大到全臺 6 場選舉</div>
+  <h2>每一場都在正常範圍內</h2>
+  <div class="pair">
+    <div class="act"><div class="v" id="all-obs"></div><div class="l">實際同票所數</div></div>
+    <div><div class="v" id="all-exp"></div><div class="l">正常情況下預期</div></div>
   </div>
-  <p class="note">右圖說明：${name}「差 0 票」有 ${c.near[0]} 所，差 ±1～±5 票平均每種 ${nearAvg(c).toFixed(1)} 所。單看這張圖，0 的那根略高；但數量這麼少時，這種高低差很常見（純巧合下出現 ${c.near[0]} 所以上的機會約 ${name === '花蓮縣' ? '10%' : '23%'}），所以不構成異常。</p>
-  <h3>每一個同票所</h3>
-  <p class="note">票數依全縣得票順序：${c.candidates.filter(x => x.share >= .01).map(x => x.name).join('、')}。「這所剛好平手的機會」是在一切正常的情況下，這一所剛好平手的機率，例如 1.4% 就是「像這樣的票所，大約每 70 所會有 1 所剛好平手」。</p>
-  <div class="scroll"><table><thead><tr><th class="l">地點</th><th>所別</th><th class="l">各候選人得票</th><th>這所剛好平手的機會<br><span class="note">正常情況下</span></th><th class="l">中選會</th></tr></thead><tbody>${tieRows}</tbody></table></div>
-  <h3>不只看前兩名：任兩位主要候選人的同票</h3>
-  <p>${name === '花蓮縣' ? '因為花蓮是三強，「第二名和第三名同票」也可能被注意到。' : '澎湖第三名也有約兩成的票。'}我們把得票率 5% 以上的每一對候選人都檢查一遍：合計實際 <strong>${pt.ties} 次</strong>，巧合預期 <strong>${pt.expected.toFixed(1)} 次</strong>，正常範圍 ${pt.ci95[0]}～${pt.ci95[1]}（${pTxt(pt.p_upper)}），同樣正常。</p>
-  <div class="scroll"><table><thead><tr><th class="l">配對</th><th>實際</th><th>預期</th><th>範圍</th><th>巧合機會<br><span class="note">p 值，越小越可疑</span></th><th class="l">同票所</th></tr></thead><tbody>${pairRows}</tbody></table></div>
-  <h3>歷年比較：${name}在其他選舉的同票情形</h3>
-  <div class="scroll"><table><thead><tr><th class="l">選舉</th><th>投開票所</th><th>實際同票</th><th>巧合預期</th><th>範圍</th><th>巧合機會<br><span class="note">p 值，越小越可疑</span></th></tr></thead><tbody>${histRows}</tbody></table></div>
-  <p class="note" style="margin-top:8px">2026 年同票較多，是因為這一年前兩名特別接近（花蓮差距不到 1 個百分點），模型預期本來就比較高；歷年各場都在正常範圍內。</p>
-  </div>`;
-}
-function drawFocus(){
-  ['花蓮縣','澎湖縣'].forEach(n => { const c = M26.counties.find(x => x.county === n);
-    barChart($('fd-' + n), distData(c.pmf, c.ties, c.ci95).map(d => ({...d, lab: d.k % 2 === 0 ? d.k : ''})), distOpt(c.ties));
-    barChart($('fn-' + n), nearData(c.near), nearOpt(c.near[0])); });
-}
-$('focus').innerHTML = focusBlock('花蓮縣') + focusBlock('澎湖縣') +
- `<div class="callout"><b>小結：</b>花蓮的同票多，主要因為前兩名幾乎五五波、加上第三人分票讓每所的兩人合計票變少；澎湖則是分母小，比例容易被放大。兩縣實際同票數都在巧合可以解釋的範圍內。考慮到全臺 22 個縣市同時被檢查，總會有一兩縣看起來偏高，校正後兩縣都不顯著。</div>`;
+  <div class="legend"><b style="background:var(--acc)"></b>實際<b style="background:var(--bar)"></b>正常預期</div>
+  <div class="bars" id="bars"></div>
+  <div class="verdict">結論：正常，巧合就能解釋</div>
+</section>
 
-// ---------- 四 選舉切換
-let cur = 'mayor_2026';
-const groups = [['直轄市長及縣市長', ALL.datasets.filter(d => d.kind === 'mayor')], ['總統副總統', ALL.datasets.filter(d => d.kind === 'president')]];
-$('seg').innerHTML = groups.map(([g, ds]) => `<div class="grp"><span>${g}</span>${ds.sort((a, b) => b.year - a.year).map(d => `<button data-id="${d.id}">${d.year}</button>`).join('')}</div>`).join('');
-$('seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = b.dataset.id; renderDS(); } });
-const sortState = {tbl: {k: 'stations', d: -1}, tieTbl: {k: 'county', d: 1}};
-function sortRows(rows, st){
-  return rows.sort((a, b) => { const x = a[st.k], y = b[st.k];
-    return (typeof x === 'string' ? x.localeCompare(y, 'zh-Hant') : x - y) * st.d; });
-}
-function markHeads(id){ const st = sortState[id];
-  document.querySelectorAll(`#${id} th.sortable`).forEach(th => { th.classList.remove('asc', 'desc'); if (th.dataset.k === st.k) th.classList.add(st.d > 0 ? 'asc' : 'desc'); }); }
-function renderDS(){
-  const ds = DS[cur], n = ds.national;
-  document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.id === cur));
-  $('ds-tiles').innerHTML = `<div class="tile"><div class="v">${n.ties}</div><div class="l">實際同票（${fmt(n.stations)} 所中，${(n.rate*100).toFixed(3)}%）</div></div>
-   <div class="tile"><div class="v">${n.expected.toFixed(1)}</div><div class="l">巧合預期</div></div>
-   <div class="tile"><div class="v">${n.ci95[0]}～${n.ci95[1]}</div><div class="l">正常範圍</div></div>
-   <div class="tile"><div class="v">${pf(n.p_upper)}</div><div class="l">巧合機會（p 值）：${pWord(n.p_upper)}</div></div>`;
-  $('ds-dist-t').textContent = `${label(ds)}：如果只是巧合，會出現幾所同票？`;
-  barChart($('ds-dist'), distData(n.pmf, n.ties, n.ci95), distOpt(n.ties));
-  renderTbl(); renderTies();
-  const minC = ds.counties.reduce((a, b) => a.p_upper < b.p_upper ? a : b);
-  $('ds-multi').textContent = `這場選舉共比較 ${ds.n_counties} 個縣市。巧合機會最小的是${minC.county}（p = ${pf(minC.p_upper)}）。但同時檢查 ${ds.n_counties} 個縣市，就像擲 ${ds.n_counties} 次骰子，總會有幾次看起來比較巧；把檢查次數算進去之後${minC.p_bonf < .05 ? '仍然偏小，值得注意。' : '並不可疑。'}${ds.id === 'mayor_2022' ? '2022 年嘉義市因候選人過世延後重行選舉，不在這批資料內。' : ''}`;
-}
-function renderTbl(){
-  const ds = DS[cur];
-  const rows = ds.counties.map(c => ({...c, pair: c.cand1 + '／' + c.cand2, rate: c.ties / c.stations, ci: c.expected}));
-  sortRows(rows, sortState.tbl); markHeads('tbl');
-  const scale = Math.max(...rows.map(r => Math.max(r.ci95[1], r.ties))) || 1;
-  $('tbl').querySelector('tbody').innerHTML = rows.map(r => { const L = 90*r.ci95[0]/scale, R = 90*r.ci95[1]/scale, P = 90*r.ties/scale;
-    return `<tr><td class="l"><a href="${countyLink(ds, r.county)}" target="_blank" rel="noopener">${r.county}</a></td><td class="l">${r.pair}</td><td>${r.gap_pct.toFixed(1)}%</td>
-    <td>${fmt(r.stations)}</td><td>${r.ties}</td><td>${(r.rate*100).toFixed(2)}%</td><td>${r.expected.toFixed(1)}</td>
-    <td class="l"><span class="range"><i style="left:${L}px;width:${Math.max(2,R-L)}px"></i><b style="left:${P-1}px"></b></span>${r.ci95[0]}～${r.ci95[1]}</td>
-    <td>${pCell(r.p_upper)}</td></tr>`; }).join('');
-}
-function renderTies(){
-  const ds = DS[cur];
-  const rows = ds.counties.flatMap(c => c.tie_list.map(t => ({...t, county: c.county})));
-  sortRows(rows, sortState.tieTbl); markHeads('tieTbl');
-  $('tieTbl').querySelector('tbody').innerHTML = rows.length ? rows.map(t => `<tr><td class="l">${t.county}</td><td class="l">${t.district}</td><td class="l">${t.village}</td><td>${t.station}</td><td>${t.votes}</td><td>${probCell(t.prob)}</td><td class="l">${tieLink(ds, t)}</td></tr>`).join('')
-    : '<tr><td class="l" colspan="7">這場選舉沒有同票所。</td></tr>';
-}
-['tbl', 'tieTbl'].forEach(id => document.querySelectorAll(`#${id} th.sortable`).forEach(th => th.addEventListener('click', () => {
-  const st = sortState[id], k = th.dataset.k;
-  st.d = st.k === k ? -st.d : (['county','pair','district','village'].includes(k) ? 1 : -1); st.k = k;
-  id === 'tbl' ? renderTbl() : renderTies(); })));
+<section>
+  <div class="step">想知道更多？</div>
+  <h2>完整分析都在這裡</h2>
+  <p>各縣市逐一比較、每一個同票所的中選會官方連結（可以自己點進去核對票數）、資料檢查與方法說明。</p>
+  <a class="cta" href="analysis.html">看完整分析 →</a>
+  <div class="links">
+    <a href="method.pdf">方法講義 PDF</a>
+    <a href="https://github.com/Vayne-1019/taiwan-vote-ties">GitHub</a>
+  </div>
+  <footer>資料來源：中央選舉委員會。本站只回答「同票多不多」，不做任何政治推論。</footer>
+</section>
 
-// ---------- 五
-$('ovTbl').querySelector('tbody').innerHTML = [...ALL.datasets].sort((a, b) => a.kind === b.kind ? b.year - a.year : (a.kind === 'mayor' ? -1 : 1)).map(d => { const n = d.national, ok = inR(n.ties, n.ci95);
-  return `<tr><td class="l">${label(d)}</td><td>${d.n_counties}</td><td>${fmt(n.stations)}</td><td>${n.ties}</td><td>${n.expected.toFixed(1)}</td><td class="l">${n.ci95[0]}～${n.ci95[1]}</td><td>${pCell(n.p_upper)}</td>
-  <td>${n.pairs_ties}／${n.pairs_expected.toFixed(1)}</td><td class="l"><span class="pill ${ok ? 'ok' : 'hi'}">${ok ? '正常' : '偏離'}</span></td></tr>`; }).join('') +
-  `<tr><td class="l"><strong>六場合計</strong></td><td></td><td><strong>${fmt(O.stations)}</strong></td><td><strong>${O.ties}</strong></td><td><strong>${O.expected.toFixed(1)}</strong></td><td class="l">${O.ci95[0]}～${O.ci95[1]}</td><td>${pCell(O.p_upper)}</td><td></td><td class="l"><span class="pill ${inR(O.ties, O.ci95) ? 'ok' : 'hi'}">${inR(O.ties, O.ci95) ? '正常' : '偏離'}</span></td></tr>`;
-$('ov-text').innerHTML = `六場選舉，每一場的同票所數都落在巧合的正常範圍內，沒有一場偏高。合計 ${fmt(O.stations)} 個投開票所，實際同票 ${O.ties} 所，巧合預期 ${O.expected.toFixed(1)} 所。若真有系統性地製造同票，累積六場、十萬多所之後應該會明顯超出預期；實際上反而略低於預期。各場同票數之所以差很多（總統 2016 年只有 ${DS.president_2016.national.ties} 所，2026 縣市長有 ${N.ties} 所），主要取決於<strong>前兩名在各地有多接近</strong>，模型也都正確預測到這個差異。`;
-const iss = ALL.datasets.reduce((s, d) => s + d.national.issues, 0);
-$('checks').innerHTML = `
-<li><strong>每所票數加總：</strong>六場選舉全部投開票所，候選人得票加總都等於該所有效票數，${iss ? '有 ' + iss + ' 項問題。' : '沒有任何不一致。'}</li>
-<li><strong>投開票所編號：</strong>沒有重複；各縣市所數與中選會公告一致（2026 年 22 縣市逐一比對官網的「總投票所數」）。</li>
-<li><strong>與官網總票數核對（2026）：</strong>22 縣市各候選人逐所加總，和中選會網站的總票數完全一致。</li>
-<li><strong>沒有「0 比 0」的同票：</strong>本站不把兩人都 0 票算成同票。</li>
-<li><strong>同票數隨「接近程度」變化：</strong>前兩名越接近的選舉與縣市，同票越多，這正是隨機情況下該有的樣子；若是人為製造，通常不會和接近程度這麼吻合。</li>
-<li><strong>無模型的檢查：</strong>六場選舉的「差 0 票」所數，都和「差 1～5 票」的平均所數相當，沒有任何一場在 0 出現尖峰。</li>`;
-
-
-function drawRange(){
-  const svg = $('chart-range'), W = svg.clientWidth || 880;
-  const order = ['president_2016','president_2020','president_2024','mayor_2018','mayor_2022','mayor_2026'].filter(k => DS[k]);
-  const H = 40 + order.length * 42, lw = W < 520 ? 118 : 170, m = {l: lw, r: 40, t: 26};
-  svg.setAttribute('height', H);
-  const max = Math.ceil(Math.max(...order.map(k => Math.max(DS[k].national.ci95[1], DS[k].national.ties))) / 10) * 10 + 5;
-  const x = v => m.l + (W - m.l - m.r) * v / max;
-  let s = '';
-  for (let v = 0; v <= max; v += 20) s += `<line x1="${x(v)}" x2="${x(v)}" y1="${m.t-8}" y2="${H-8}" stroke="var(--grid)"/><text x="${x(v)}" y="${m.t-12}" text-anchor="middle">${v}</text>`;
-  order.forEach((k, i) => { const n = DS[k].national, y = m.t + 18 + i * 42, ok = inR(n.ties, n.ci95);
-    s += `<text class="lab" x="${m.l-10}" y="${y+5}" text-anchor="end">${DS[k].year} ${DS[k].kind === 'mayor' ? '縣市長' : '總統'}</text>`;
-    s += `<rect x="${x(n.ci95[0])}" y="${y-8}" width="${x(n.ci95[1]) - x(n.ci95[0])}" height="16" rx="8" fill="var(--bar)" opacity=".55"/>`;
-    s += `<circle cx="${x(n.ties)}" cy="${y}" r="7" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/>`;
-    s += `<text x="${x(n.ci95[1]) + 8}" y="${y+5}" style="fill:${ok ? 'var(--ok)' : 'var(--warn)'};font-weight:700">${n.ties} ${ok ? '✓' : '!'}</text>`;
-    s += `<rect x="0" y="${y-20}" width="${W}" height="40" fill="transparent" data-k="${k}"/>`; });
-  svg.innerHTML = s;
-  svg.querySelectorAll('rect[data-k]').forEach(el => { const d = DS[el.dataset.k], n = d.national;
-    el.addEventListener('mousemove', e => showTip(e, `${label(d)}：實際 ${n.ties} 所，正常範圍 ${n.ci95[0]}～${n.ci95[1]} 所`)); el.addEventListener('mouseleave', hideTip); });
-}
-$('z-obs').textContent = N.ties + ' 所'; $('z-exp').textContent = '約 ' + Math.round(N.expected) + ' 所';
-function drawAll(){ drawRange(); drawTop(); drawFocus(); renderDS(); }
-drawAll(); addEventListener('resize', () => { drawRange(); drawTop(); drawFocus(); barChart($('ds-dist'), distData(DS[cur].national.pmf, DS[cur].national.ties, DS[cur].national.ci95), distOpt(DS[cur].national.ties)); });
+</div>
+<script src="results_all.js?v=20261206a"></script>
+<script>
+const A = window.ALL, DS = Object.fromEntries(A.datasets.map(d => [d.id, d]));
+const H = DS.mayor_2026.counties.find(c => c.county === '花蓮縣');
+const $ = id => document.getElementById(id);
+const names = H.candidates.slice(0, 3).map(c => c.name);
+$('tbl').innerHTML = `<tr><th>地點</th><th>${names[0]}</th><th>${names[1]}</th><th>${names[2]}</th></tr>` +
+  H.tie_list.map(t => `<tr><td>${t.village}<small>${t.district}・第 ${t.station} 所</small></td><td class="t"><span>${t.all_votes[0]}</span></td><td class="t"><span>${t.all_votes[1]}</span></td><td>${t.all_votes[2]}</td></tr>`).join('');
+const ex = H.tie_list[0], every = Math.round(1 / ex.prob);
+$('one-lead').innerHTML = `例如${ex.district}${ex.village}第 ${ex.station} 所：前兩名合計約 ${Math.round((ex.votes * 2) / 10) * 10} 票、實力接近。像這樣的票所：`;
+$('one-n').innerHTML = `每 ${every} <small>所</small>`;
+$('grid').innerHTML = Array.from({length: 70}, (_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('');
+$('hl-st').textContent = H.stations; $('hl-exp').textContent = H.expected.toFixed(1); $('hl-obs').textContent = H.ties;
+$('hl-per').innerHTML = `約 ${Math.round(H.p_upper * 100)}<small>%</small>`;
+$('hl-every').textContent = Math.round(1 / H.p_upper); $('hl-gap').textContent = H.gap_pct.toFixed(1);
+$('hl-pp').textContent = Math.round(H.p_upper * 100) + '%';
+$('all-obs').textContent = A.overall.ties; $('all-exp').textContent = '約 ' + Math.round(A.overall.expected);
+const order = ['president_2016','president_2020','president_2024','mayor_2018','mayor_2022','mayor_2026'].filter(k => DS[k]);
+const mx = Math.max(...order.map(k => Math.max(DS[k].national.ties, DS[k].national.expected)));
+$('bars').innerHTML = order.map(k => { const n = DS[k].national;
+  return `<div class="bar"><div>${DS[k].year} ${k.startsWith('pres') ? '總統' : '縣市長'}</div><div class="tr"><i class="a" style="width:${n.ties / mx * 100}%"></i><i class="e" style="width:${n.expected / mx * 100}%"></i></div><div class="n">${n.ties}／${Math.round(n.expected)}</div></div>`; }).join('');
 </script>
 </body>
 </html>
