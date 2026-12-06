@@ -4,147 +4,178 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>同票的投開票所，多嗎？</title>
-<meta name="description" content="花蓮 5 個投開票所前兩名同票，很巧嗎？用一分鐘看懂：同票所數在巧合可以解釋的範圍內。">
+<meta name="description" content="臺中 13 個投開票所前兩名同票，很巧嗎？翻一本小書看懂：同票所數在巧合可以解釋的範圍內。">
 <meta property="og:title" content="同票的投開票所，多嗎？">
-<meta property="og:description" content="六場選舉，實際同票 239 所、正常預期約 250 所。一分鐘看懂。">
+<meta property="og:description" content="六場選舉，實際同票 239 所、正常預期約 250 所。翻幾頁就看懂。">
 <meta property="og:image" content="https://vayne-1019.github.io/taiwan-vote-ties/share/v2/1_question.png">
 <style>
-:root{--bg:#f7f6f3;--card:#fff;--ink:#1c1f24;--ink2:#5a6170;--line:#e3e1dc;--bar:#c9ced8;--acc:#1f5fbf;--accS:#e6eefb;--ok:#2f7d4f;--okS:#e3f1e8;--hl:#ffe9a8}
-@media (prefers-color-scheme:dark){:root{--bg:#15171b;--card:#1d2026;--ink:#eceef2;--ink2:#a9b0bc;--line:#2e323a;--bar:#4a5160;--acc:#6aa0f0;--accS:#1f2a3d;--ok:#6cc08f;--okS:#1c3024;--hl:#5a4a1a}}
+:root{--bg:#f3efe7;--ink:#1c1f24;--ink2:#5a6170;--paper:#fbf8f2;--line:#e3ddd2;--bar:#c9ced8;--acc:#1f5fbf;--ok:#2f7d4f;--okS:#e3f1e8;--hl:#ffe9a8;--cover:#1f3f73}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--ink:#eceef2;--ink2:#a9b0bc;--paper:#1f2228;--line:#30343c;--bar:#4a5160;--acc:#6aa0f0;--ok:#6cc08f;--okS:#1c3024;--hl:#5a4a1a;--cover:#16294a}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-.wrap{max-width:680px;margin:0 auto;padding:0 20px 60px}
-section{padding:56px 0 44px;border-bottom:1px solid var(--line)}
-section:last-of-type{border-bottom:0}
-.step{font-size:14px;font-weight:800;color:var(--acc);letter-spacing:.12em}
-h1{font-size:40px;line-height:1.3;margin:12px 0 18px;font-weight:900}
-h2{font-size:30px;line-height:1.35;margin:8px 0 16px;font-weight:900}
-p{margin:0 0 14px;color:var(--ink2)} p b{color:var(--ink)}
-.huge{font-size:96px;font-weight:900;line-height:1;color:var(--acc);text-align:center;margin:28px 0 8px;font-variant-numeric:tabular-nums}
-.huge small{font-size:40px}
-.under{text-align:center;font-size:22px;font-weight:800;color:var(--ink);margin-bottom:22px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
-.pair div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 10px;text-align:center}
-.pair .v{white-space:nowrap;font-size:54px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
-.pair .l{font-size:15px;color:var(--ink2)}
-.pair .act .v{color:var(--acc)}
-.verdict{background:var(--okS);color:var(--ok);border-radius:14px;padding:16px;text-align:center;font-size:26px;font-weight:900}
-.tbl{width:100%;border-collapse:separate;border-spacing:0 8px;font-variant-numeric:tabular-nums}
-.tbl th{font-size:14px;color:var(--ink2);font-weight:600;text-align:center}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+header{max-width:960px;margin:0 auto;padding:28px 20px 6px}
+header h1{font-size:22px;margin:0;font-weight:900}
+header p{margin:2px 0 0;color:var(--ink2);font-size:14px}
+/* page content (shared) */
+.pc{height:100%;display:flex;flex-direction:column;padding:30px 32px 34px;position:relative}
+.pc .step{font-size:13px;font-weight:800;color:var(--acc);letter-spacing:.1em}
+.pc h2{font-size:25px;line-height:1.35;margin:6px 0 12px;font-weight:900}
+.pc p{margin:0 0 10px;color:var(--ink2)} .pc p b{color:var(--ink)}
+.pc .big{font-size:64px;font-weight:900;line-height:1.05;color:var(--acc);text-align:center;margin:10px 0 4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pc .big small{font-size:28px}
+.pc .under{text-align:center;font-weight:800;margin-bottom:10px}
+.pc .no{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12px;color:var(--ink2)}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.tbl th{font-size:12px;color:var(--ink2);font-weight:600;text-align:center;padding-bottom:4px}
 .tbl th:first-child,.tbl td:first-child{text-align:left}
-.tbl td{background:var(--card);padding:10px 8px;text-align:center;font-size:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tbl td:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px;font-size:17px;font-weight:700}
-.tbl td:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0;color:var(--ink2)}
-.tbl td.t{font-weight:900}
-.tbl td.t span{background:var(--hl);border-radius:6px;padding:2px 8px}
-.tbl small{display:block;font-size:12px;color:var(--ink2);font-weight:400}
-.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:18px auto;max-width:420px}
-.grid i{aspect-ratio:2/1;background:var(--bar);border-radius:3px}
-.grid i.on{background:var(--acc)}
-.bars{margin:18px 0}
-.bar{display:grid;grid-template-columns:92px 1fr 64px;gap:10px;align-items:center;margin:10px 0;font-size:15px}
-.bar .tr{display:grid;gap:3px}
-.bar .tr i{display:block;height:11px;border-radius:0 4px 4px 0}
-.bar .e{background:var(--bar)} .bar .a{background:var(--acc)}
-.bar .n{font-variant-numeric:tabular-nums;color:var(--ink2);font-size:14px;text-align:right}
-.legend{font-size:14px;color:var(--ink2)} .legend b{display:inline-block;width:14px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:0}
-.cta{display:block;text-align:center;background:var(--acc);color:#fff;text-decoration:none;font-size:22px;font-weight:900;border-radius:14px;padding:18px;margin:26px 0 14px}
-.links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.links a{color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;text-decoration:none;font-size:16px}
-.note{font-size:14px;color:var(--ink2)}
-footer{font-size:13px;color:var(--ink2);text-align:center;padding-top:20px}
-@media (max-width:480px){body{font-size:17px}h1{font-size:32px}h2{font-size:25px}.huge{font-size:72px}.pair .v{font-size:36px}.tbl td{font-size:17px;padding:9px 4px}.tbl td:first-child{font-size:15px}}
+.tbl td{padding:5px 4px;text-align:center;border-top:1px solid var(--line)}
+.tbl td small{color:var(--ink2);font-size:11px;margin-left:4px}
+.tbl td.t span{background:var(--hl);border-radius:5px;padding:1px 6px;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:8px auto;width:80%}
+.grid i{aspect-ratio:2/1;background:var(--bar);border-radius:2px}.grid i.on{background:var(--acc)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}
+.pair div{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.pair .v{font-size:38px;font-weight:900;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pair .act .v{color:var(--acc)} .pair .l{font-size:12px;color:var(--ink2)}
+.range{position:relative;height:46px;margin:22px 4px 20px}
+.range .axis{position:absolute;left:0;right:0;top:20px;height:6px;background:var(--line);border-radius:3px}
+.range .ci{position:absolute;top:14px;height:18px;background:var(--bar);border-radius:9px}
+.range .dot{position:absolute;top:12px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--acc);border:3px solid var(--paper)}
+.range .lb{position:absolute;top:36px;font-size:12px;color:var(--ink2);transform:translateX(-50%);white-space:nowrap}
+.bar{display:grid;grid-template-columns:82px 1fr 52px;gap:8px;align-items:center;margin:4px 0;font-size:13px}
+.bar .tr{display:grid;gap:2px}.bar .tr i{display:block;height:8px;border-radius:0 3px 3px 0}
+.bar .e{background:var(--bar)}.bar .a{background:var(--acc)}
+.bar .n{color:var(--ink2);text-align:right;font-variant-numeric:tabular-nums}
+.legend{font-size:12px;color:var(--ink2)}.legend b{display:inline-block;width:12px;height:8px;margin:0 4px 0 8px}
+.verdict{background:var(--okS);color:var(--ok);border-radius:12px;padding:10px;text-align:center;font-size:20px;font-weight:900;margin-top:auto}
+.cta{display:block;text-align:center;background:var(--acc);color:#fff!important;text-decoration:none;font-size:19px;font-weight:900;border-radius:12px;padding:14px;margin:14px 0 10px}
+.links{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.links a{color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 14px;text-decoration:none;font-size:14px}
+.note{font-size:13px!important}
+.cov{background:var(--cover);color:#fff;justify-content:center}
+.cov .step{color:#a9c4f0}.cov h2{font-size:32px}.cov p{color:#d7e2f5}.cov p b{color:#fff}
+.cov .q{font-size:46px;font-weight:900;color:#ffd666;margin:6px 0 14px}
+/* desktop book */
+.stage{perspective:2400px;display:flex;justify-content:center;padding:18px 20px 0}
+.book{position:relative;width:min(940px,100%);aspect-ratio:2/1.2;transform-style:preserve-3d;transition:transform .6s}
+.book.closed{transform:translateX(-25%)}.book.closed.end{transform:translateX(25%)}
+.leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.3,1);cursor:pointer}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper);border-radius:0 10px 10px 0;box-shadow:0 18px 40px -22px rgba(0,0,0,.45),inset 0 0 0 1px var(--line);background-image:linear-gradient(90deg,rgba(0,0,0,.07),rgba(0,0,0,0) 8%)}
+.face.back{transform:rotateY(180deg);border-radius:10px 0 0 10px;background-image:linear-gradient(270deg,rgba(0,0,0,.08),rgba(0,0,0,0) 8%)}
+.face>.cov{border-radius:inherit}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:16px;margin:14px 0 4px;color:var(--ink2)}
+.ctrl button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:17px;cursor:pointer}
+.hint{text-align:center;color:var(--ink2);font-size:13px;margin:0 0 30px}
+/* mobile swipe */
+.swipe{display:none}
+@media (max-width:820px){
+ .stage,.ctrl,#hintD{display:none}
+ .swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .swipe::-webkit-scrollbar{display:none}
+ .swipe>.card{flex:0 0 86%;scroll-snap-align:center;min-height:540px;background:var(--paper);border-radius:16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.4),inset 0 0 0 1px var(--line);overflow:hidden}
+ .swipe>.card>.pc{padding:26px 22px 34px}
+ .dots{display:flex;justify-content:center;gap:6px;margin:10px 0 4px}
+ .dots i{width:7px;height:7px;border-radius:50%;background:var(--bar)}.dots i.on{background:var(--acc);width:18px;border-radius:4px}
+}
+@media (min-width:821px){.dots,#hintM{display:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<header>
+  <h1>同票的投開票所，多嗎？</h1>
+  <p>一本 7 頁的小書，一分鐘看完。</p>
+</header>
 
-<section>
-  <div class="step">2026 縣長選舉</div>
-  <h1>花蓮有 5 個投開票所，前兩名票數一模一樣。<br><span style="color:var(--acc)">很巧嗎？</span></h1>
-  <p>同一個投開票所裡，兩位候選人拿到完全相同的票數，聽起來很不可思議。我們用數學算一算：<b>如果一切都只是巧合，本來會有幾所？</b></p>
-  <p class="note">一分鐘看完，往下滑 ↓</p>
-</section>
+<div class="stage"><div class="book" id="book"></div></div>
+<div class="ctrl"><button id="prev" aria-label="上一頁">←</button><span id="pno">封面</span><button id="next" aria-label="下一頁">→</button></div>
+<p class="hint" id="hintD">點右頁往後翻、點左頁往前翻，也可以按鍵盤 ← →</p>
 
-<section>
-  <div class="step">① 先看這 5 所</div>
-  <h2>前兩名剛好平手，第三名也不少</h2>
-  <table class="tbl" id="tbl"></table>
-  <p>黃色是剛好平手的兩人。這是一場<b>三強選舉</b>：第三名也拿了不少票。</p>
-</section>
+<div class="swipe" id="swipe"></div>
+<div class="dots" id="dots"></div>
+<p class="hint" id="hintM">← 左右滑動翻頁 →</p>
 
-<section>
-  <div class="step">② 直覺：只看一所</div>
-  <h2>像這樣的票所，平手並不罕見</h2>
-  <p id="one-lead"></p>
-  <div class="huge" id="one-n"></div>
-  <div class="under">就有 1 所剛好平手</div>
-  <div class="grid" id="grid" aria-hidden="true"></div>
-  <p>兩人實力越接近、票所越小，平手就越容易。</p>
-</section>
-
-<section>
-  <div class="step">③ 怎麼算</div>
-  <h2>把每一所的機會加起來</h2>
-  <p>我們用<b>同一個鄉鎮其他投開票所的實際結果</b>，估計每一所兩人大概各拿幾成、各所之間差多少，算出每一所「剛好平手」的機會。</p>
-  <p>花蓮有 <b id="hl-st"></b> 個投開票所，每所的機會加起來，就是「正常情況下會有幾所同票」。</p>
-</section>
-
-<section>
-  <div class="step">④ 花蓮的結果</div>
-  <h2>預期約 <span id="hl-exp"></span> 所，實際 <span id="hl-obs"></span> 所</h2>
-  <div class="huge" id="hl-per"></div>
-  <div class="under">碰到「5 所以上」的機會，大約每 <span id="hl-every"></span> 次選舉就有 1 次</div>
-  <p>原因很單純：前兩名全縣只差 <b id="hl-gap"></b> 個百分點，第三名又分走票，讓每所兩人合計的票變少。這兩點都讓平手更容易發生。</p>
-  <p class="note">統計上常說的「p 值」就是這個機會。通常要小於 5%（20 次才 1 次）才算可疑；這裡約 <span id="hl-pp"></span>，屬於正常。</p>
-</section>
-
-<section>
-  <div class="step">⑤ 放大到全臺 6 場選舉</div>
-  <h2>每一場都在正常範圍內</h2>
-  <div class="pair">
-    <div class="act"><div class="v" id="all-obs"></div><div class="l">實際同票所數</div></div>
-    <div><div class="v" id="all-exp"></div><div class="l">正常情況下預期</div></div>
-  </div>
-  <div class="legend"><b style="background:var(--acc)"></b>實際<b style="background:var(--bar)"></b>正常預期</div>
-  <div class="bars" id="bars"></div>
-  <div class="verdict">結論：正常，巧合就能解釋</div>
-</section>
-
-<section>
-  <div class="step">想知道更多？</div>
-  <h2>完整分析都在這裡</h2>
-  <p>各縣市逐一比較、每一個同票所的中選會官方連結（可以自己點進去核對票數）、資料檢查與方法說明。</p>
-  <a class="cta" href="analysis.html">看完整分析 →</a>
-  <div class="links">
-    <a href="method.pdf">方法講義 PDF</a>
-    <a href="https://github.com/Vayne-1019/taiwan-vote-ties">GitHub</a>
-  </div>
-  <footer>資料來源：中央選舉委員會。本站只回答「同票多不多」，不做任何政治推論。</footer>
-</section>
-
-</div>
-<script src="results_all.js?v=20261206a"></script>
+<script src="results_all.js?v=20261207a"></script>
 <script>
 const A = window.ALL, DS = Object.fromEntries(A.datasets.map(d => [d.id, d]));
-const H = DS.mayor_2026.counties.find(c => c.county === '花蓮縣');
-const $ = id => document.getElementById(id);
-const names = H.candidates.slice(0, 3).map(c => c.name);
-$('tbl').innerHTML = `<tr><th>地點</th><th>${names[0]}</th><th>${names[1]}</th><th>${names[2]}</th></tr>` +
-  H.tie_list.map(t => `<tr><td>${t.village}<small>${t.district}・第 ${t.station} 所</small></td><td class="t"><span>${t.all_votes[0]}</span></td><td class="t"><span>${t.all_votes[1]}</span></td><td>${t.all_votes[2]}</td></tr>`).join('');
-const ex = H.tie_list[0], every = Math.round(1 / ex.prob);
-$('one-lead').innerHTML = `例如${ex.district}${ex.village}第 ${ex.station} 所：前兩名合計約 ${Math.round((ex.votes * 2) / 10) * 10} 票、實力接近。像這樣的票所：`;
-$('one-n').innerHTML = `每 ${every} <small>所</small>`;
-$('grid').innerHTML = Array.from({length: 70}, (_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('');
-$('hl-st').textContent = H.stations; $('hl-exp').textContent = H.expected.toFixed(1); $('hl-obs').textContent = H.ties;
-$('hl-per').innerHTML = `約 ${Math.round(H.p_upper * 100)}<small>%</small>`;
-$('hl-every').textContent = Math.round(1 / H.p_upper); $('hl-gap').textContent = H.gap_pct.toFixed(1);
-$('hl-pp').textContent = Math.round(H.p_upper * 100) + '%';
-$('all-obs').textContent = A.overall.ties; $('all-exp').textContent = '約 ' + Math.round(A.overall.expected);
+const C = DS.mayor_2026.counties.find(c => c.county === '臺中市');
+const topN = Math.max(...DS.mayor_2026.counties.map(c => c.ties));
+const tiedTop = DS.mayor_2026.counties.filter(c => c.ties === topN).length > 1;
+const names = C.candidates.slice(0, 3).map(c => c.name);
+const ex = C.tie_list[0], every = Math.round(1 / ex.prob);
+const pPct = Math.round(C.p_upper * 100), pEvery = Math.round(1 / C.p_upper);
+const [lo, hi] = C.ci95, R = Math.max(hi + 3, C.ties + 3), pos = v => (v / R * 100) + '%';
 const order = ['president_2016','president_2020','president_2024','mayor_2018','mayor_2022','mayor_2026'].filter(k => DS[k]);
 const mx = Math.max(...order.map(k => Math.max(DS[k].national.ties, DS[k].national.expected)));
-$('bars').innerHTML = order.map(k => { const n = DS[k].national;
-  return `<div class="bar"><div>${DS[k].year} ${k.startsWith('pres') ? '總統' : '縣市長'}</div><div class="tr"><i class="a" style="width:${n.ties / mx * 100}%"></i><i class="e" style="width:${n.expected / mx * 100}%"></i></div><div class="n">${n.ties}／${Math.round(n.expected)}</div></div>`; }).join('');
+const show = C.tie_list.slice(0, 6);
+
+const PAGES = [
+`<div class="pc cov"><div class="step">2026 縣市長選舉</div>
+ <h2>臺中有 ${C.ties} 個投開票所，前兩名票數一模一樣</h2>
+ <div class="q">很巧嗎？</div>
+ <p>${tiedTop ? '這是全臺同票所數<b>並列最多</b>的縣市。' : '這是全臺同票所數最多的縣市。'}如果一切都只是巧合，本來會有幾所？</p>
+ <p class="note">翻開看看 →</p></div>`,
+
+`<div class="pc"><div class="step">① 先看幾所</div><h2>前兩名剛好平手</h2>
+ <table class="tbl"><tr><th>地點</th><th>${names[0]}</th><th>${names[1]}</th></tr>
+ ${show.map(t => `<tr><td>${t.village}<small>${t.district}</small></td><td class="t"><span>${t.all_votes[0]}</span></td><td class="t"><span>${t.all_votes[1]}</span></td></tr>`).join('')}</table>
+ <p style="margin-top:10px">……還有 ${C.ties - show.length} 所。黃色是剛好平手的兩人。</p><div class="no">1</div></div>`,
+
+`<div class="pc"><div class="step">② 直覺：只看一所</div><h2>單看一所，平手不算稀奇</h2>
+ <p>例如${ex.district}${ex.village}：前兩名合計約 ${Math.round(ex.votes * 2 / 10) * 10} 票、實力接近。像這樣的票所：</p>
+ <div class="big">每 ${every} <small>所</small></div><div class="under">就有 1 所剛好平手</div>
+ <div class="grid">${Array.from({length: every}, (_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div><div class="no">2</div></div>`,
+
+`<div class="pc"><div class="step">③ 怎麼算</div><h2>把每一所的機會加起來</h2>
+ <p>我們用<b>同一區其他投開票所的實際結果</b>，估計每一所兩人大概各拿幾成、各所之間差多少，算出每一所「剛好平手」的機會。</p>
+ <p>臺中有 <b>${C.stations.toLocaleString()}</b> 個投開票所，每所的機會加起來，就是「正常情況下會有幾所同票」。</p>
+ <p>再算出一個範圍：<b>只靠巧合，95% 的情況會落在這裡面</b>。</p><div class="no">3</div></div>`,
+
+`<div class="pc"><div class="step">④ 臺中的結果</div><h2>預期約 ${C.expected.toFixed(1)} 所，實際 ${C.ties} 所</h2>
+ <p>只靠巧合的正常範圍：</p>
+ <div class="big">${lo}–${hi} <small>所</small></div>
+ <div class="range"><div class="axis"></div><div class="ci" style="left:${pos(lo)};width:calc(${pos(hi)} - ${pos(lo)})"></div>
+  <div class="dot" style="left:${pos(C.ties)}"></div><div class="lb" style="left:${pos(lo)}">${lo}</div><div class="lb" style="left:${pos(hi)}">${hi}</div><div class="lb" style="left:${pos(C.ties)};top:-14px;color:var(--acc);font-weight:800">實際 ${C.ties}</div></div>
+ <p><b>${C.ties} 所落在範圍內</b>：比平均多一點，但巧合就能解釋。</p>
+ <p class="note">統計上的「p 值」約 ${pPct}%，大約每 ${pEvery} 次選舉就會碰到一次；要小於 5% 才算可疑。</p><div class="no">4</div></div>`,
+
+`<div class="pc"><div class="step">⑤ 放大到全臺 6 場選舉</div><h2>每一場都在正常範圍內</h2>
+ <div class="pair"><div class="act"><div class="v">${A.overall.ties}</div><div class="l">實際同票所數</div></div><div><div class="v">約 ${Math.round(A.overall.expected)}</div><div class="l">正常情況下預期</div></div></div>
+ <div class="legend"><b style="background:var(--acc)"></b>實際<b style="background:var(--bar)"></b>正常預期</div>
+ ${order.map(k => { const n = DS[k].national; return `<div class="bar"><div>${DS[k].year} ${k.startsWith('pres') ? '總統' : '縣市長'}</div><div class="tr"><i class="a" style="width:${n.ties / mx * 100}%"></i><i class="e" style="width:${n.expected / mx * 100}%"></i></div><div class="n">${n.ties}／${Math.round(n.expected)}</div></div>`; }).join('')}
+ <div class="verdict">結論：正常，巧合就能解釋</div><div class="no">5</div></div>`,
+
+`<div class="pc"><div class="step">想知道更多？</div><h2>完整分析都在這裡</h2>
+ <p>各縣市逐一比較（包括三強選舉的花蓮）、每一個同票所的中選會官方連結（可以自己點進去核對票數）、資料檢查與方法說明。</p>
+ <a class="cta" href="analysis.html">看完整分析 →</a>
+ <div class="links"><a href="method.pdf">方法講義 PDF</a><a href="https://github.com/Vayne-1019/taiwan-vote-ties">GitHub</a></div>
+ <p class="note" style="margin-top:auto;text-align:center">資料來源：中央選舉委員會。本站只回答「同票多不多」，不做任何政治推論。</p><div class="no">6</div></div>`
+];
+
+// mobile: swipe cards
+const sw = document.getElementById('swipe'), dots = document.getElementById('dots');
+sw.innerHTML = PAGES.map(p => `<div class="card">${p}</div>`).join('');
+dots.innerHTML = PAGES.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
+sw.addEventListener('scroll', () => { const w = sw.children[0].offsetWidth + 12, i = Math.round(sw.scrollLeft / w);
+  [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i)); }, {passive: true});
+
+// desktop: flip book. leaf k: front = PAGES[2k], back = PAGES[2k+1]; last back = back cover
+const book = document.getElementById('book'), backCover = `<div class="pc cov" style="align-items:center;text-align:center"><h2>謝謝翻閱</h2><p><a style="color:#ffd666" href="analysis.html">看完整分析 →</a></p></div>`;
+const faces = [...PAGES, backCover], leaves = [];
+for (let k = 0; k < faces.length; k += 2) {
+  const lf = document.createElement('div'); lf.className = 'leaf';
+  lf.innerHTML = `<div class="face">${faces[k]}</div><div class="face back">${faces[k + 1] || ''}</div>`;
+  book.appendChild(lf); leaves.push(lf);
+}
+let cur = 0; const N = leaves.length, pno = document.getElementById('pno');
+const render = () => { leaves.forEach((lf, k) => { lf.classList.toggle('flipped', k < cur); lf.style.zIndex = k < cur ? k + 1 : N - k; });
+  book.classList.toggle('closed', cur === 0 || cur === N); book.classList.toggle('end', cur === N);
+  pno.textContent = cur === 0 ? '封面' : cur === N ? '封底' : `第 ${cur * 2 - 1}–${cur * 2} 頁`; };
+const go = t => { t = Math.max(0, Math.min(N, t)); if (t !== cur) { cur = t; render(); } };
+book.addEventListener('click', e => { if (e.target.closest('a')) return; const lf = e.target.closest('.leaf'); if (lf) go(lf.classList.contains('flipped') ? cur - 1 : cur + 1); });
+document.getElementById('prev').onclick = () => go(cur - 1); document.getElementById('next').onclick = () => go(cur + 1);
+document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+render();
 </script>
 </body>
 </html>
